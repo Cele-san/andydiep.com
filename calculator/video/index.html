@@ -90,7 +90,7 @@ details .more{display:grid;gap:22px;margin-top:12px}
   <section class="glass calc" aria-label="Editing cost calculator">
     <div class="inputs">
       <div class="field">
-        <label for="fee">What you pay per video <output id="fee-o"></output></label>
+        <label for="fee">Sticker price: what you pay per video <output id="fee-o"></output></label>
         <input type="range" id="fee" min="25" max="600" step="1" value="117">
       </div>
       <div class="field">
@@ -107,7 +107,7 @@ details .more{display:grid;gap:22px;margin-top:12px}
         <div class="more">
           <div class="field">
             <label for="rh">Your hours on each round of notes <output id="rh-o"></output></label>
-            <input type="range" id="rh" min="0.5" max="6" step="0.5" value="3">
+            <input type="range" id="rh" min="0.5" max="6" step="0.5" value="1">
             <span class="hint">Watching the draft and writing the notes.</span>
           </div>
           <div class="field">
@@ -133,21 +133,22 @@ details .more{display:grid;gap:22px;margin-top:12px}
             <input type="range" id="plan" min="20" max="400" step="10" value="200">
             <span class="hint">The plan Andy runs his edits on is $200 a month.</span>
           </div>
-          <p class="fine">With Claude, this counts the same rounds of notes and the same hours of your review, and spreads the plan over your videos. It doesn't count the time to set the workflow up. An estimate from your inputs, not a guarantee.</p>
+          <p class="fine">With Claude, this counts the same rounds of notes and the same hours of your review, and spreads the plan over your videos. True cost = the sticker price plus your hours on notes at your hourly value. It doesn't count the time to set the workflow up. An estimate from your inputs, not a guarantee.</p>
         </div>
       </details>
     </div>
 
     <div class="result" aria-live="polite">
       <div class="head">
-        <span class="lab">One video with an editor costs you</span>
+        <span class="lab">True cost of one video with an editor</span>
         <span class="big" id="eCost"></span>
         <div class="per">and <b id="eDays"></b> before it's done</div>
+        <div class="per">The sticker price is <b id="sticker"></b>. The true cost adds every hour you spend on notes, at what your time is worth.</div>
       </div>
 
       <div class="cmp">
         <h2>Dollars per video</h2>
-        <div class="row"><span>Editor</span><div class="bar"><i id="b1"></i></div><b id="v1"></b></div>
+        <div class="row"><span>Editor, true cost</span><div class="bar"><i id="b1"></i></div><b id="v1"></b></div>
         <div class="row ai"><span>With Claude</span><div class="bar"><i id="b2"></i></div><b id="v2"></b></div>
         <h2>Time per video</h2>
         <div class="row"><span>Editor</span><div class="bar"><i id="b3"></i></div><b id="v3"></b></div>
@@ -198,6 +199,7 @@ details .more{display:grid;gap:22px;margin-top:12px}
 
     $('eCost').textContent = money(eCost);
     $('eDays').textContent = daysTxt(eDays);
+    $('sticker').textContent = money(v.fee);
 
     const maxC = Math.max(eCost, aCost, 1);
     $('b1').style.width = (eCost / maxC * 100) + '%';

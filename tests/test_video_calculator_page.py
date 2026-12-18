@@ -22,6 +22,12 @@ class VideoCalculatorPageTests(unittest.TestCase):
         self.assertIn('id="rd" min="0.5" max="5" step="0.5" value="1.5"', self.html)
         self.assertIn('id="inc" min="1000" max="50000" step="500" value="10000"', self.html)
         self.assertIn('id="hpw" min="10" max="80" step="1" value="40"', self.html)
+        self.assertIn('id="rh" min="0.5" max="6" step="0.5" value="1"', self.html)
+
+    def test_names_sticker_price_and_true_cost(self):
+        self.assertIn("Sticker price", self.html)
+        self.assertIn("True cost", self.html)
+        self.assertNotIn("upfront cost", self.html.lower())
 
     def test_no_claude_artifact_leftovers(self):
         for leftover in ("claude?.hot", "claude:search"):
