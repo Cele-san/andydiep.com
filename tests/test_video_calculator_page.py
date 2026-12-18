@@ -1,0 +1,32 @@
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGE = ROOT / "calculator" / "video" / "index.html"
+
+
+class VideoCalculatorPageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = PAGE.read_text(encoding="utf-8")
+
+    def test_is_a_full_document(self):
+        self.assertTrue(self.html.startswith("<!doctype html>"))
+        self.assertIn('<meta name="viewport"', self.html)
+        self.assertIn('href="https://andydiep.com/calculator/video/"', self.html)
+
+    def test_defaults_match_the_jan_4_video(self):
+        self.assertIn('id="fee" min="25" max="600" step="1" value="117"', self.html)
+        self.assertIn('id="days" min="1" max="14" step="0.1" value="4.7"', self.html)
+        self.assertIn('id="rounds" min="0" max="6" step="1" value="2"', self.html)
+        self.assertIn('id="rd" min="0.5" max="5" step="0.5" value="1.5"', self.html)
+        self.assertIn('id="inc" min="1000" max="50000" step="500" value="10000"', self.html)
+        self.assertIn('id="hpw" min="10" max="80" step="1" value="40"', self.html)
+
+    def test_no_claude_artifact_leftovers(self):
+        for leftover in ("claude?.hot", "claude:search"):
+            self.assertNotIn(leftover, self.html)
+
+
+if __name__ == "__main__":
+    unittest.main()

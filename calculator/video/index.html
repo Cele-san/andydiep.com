@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What one video really costs you</title>
+<link rel="canonical" href="https://andydiep.com/calculator/video/">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Adapted from andydiep.com/calculator (same Pixel Glass look). Single light theme by design, like the site. */
+:root{
+  color-scheme:light;
+  --canvas:#dce5eb; --wash-blue:rgba(168,202,228,.55); --wash-pink:rgba(232,205,222,.5);
+  --ink:#24354b; --ink-2:#5a677a; --accent:#446d9c; --loss:#d33a2c; --loss-soft:rgba(211,58,44,.08);
+  --win:#2f6b8f; --win-soft:rgba(68,109,156,.1);
+  --glass-top:rgba(255,255,255,.62); --glass-bottom:rgba(255,255,255,.22); --glass-edge:rgba(255,255,255,.9);
+  --line:rgba(36,53,75,.1);
+  --shadow:0 18px 40px rgba(36,53,75,.1),0 2px 6px rgba(36,53,75,.06);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--canvas)}
+body{margin:0;color:var(--ink-2);font-family:var(--sans);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;
+  background:radial-gradient(900px 620px at 12% 6%,var(--wash-blue),transparent 70%),radial-gradient(1000px 700px at 90% 100%,var(--wash-pink),transparent 70%),var(--canvas);background-attachment:fixed;min-height:100vh}
+.wrap{max-width:1040px;margin-inline:auto;padding:clamp(28px,6vw,64px) 16px;display:grid;gap:28px}
+h1{margin:0;color:var(--ink);font-weight:800;font-size:clamp(1.8rem,3.8vw,2.6rem);letter-spacing:-.03em;line-height:1.08;text-wrap:balance;max-width:22ch}
+.lede{margin:0;font-size:1.05rem;max-width:56ch}
+.glass{background:linear-gradient(145deg,var(--glass-top),var(--glass-bottom));border:1.5px solid var(--glass-edge);border-radius:20px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--shadow)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.inputs{padding:clamp(20px,3.5vw,36px);display:grid;gap:26px;align-content:start}
+.result{padding:clamp(24px,4vw,40px);border-left:1px solid var(--line);display:grid;gap:22px;align-content:start}
+
+.field{display:grid;gap:10px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.95rem;font-weight:500;color:var(--ink)}
+.field output{font-weight:800;font-size:1.15rem;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent)) 0/var(--p,50%) 100% no-repeat,rgba(36,53,75,.12);margin:19px 0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 2px 6px rgba(36,53,75,.2)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 2px 6px rgba(36,53,75,.2)}
+input[type=range]:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
+.field input[type=range]{margin:0}
+
+.head{text-align:center;display:grid;gap:6px}
+.big{display:block;color:var(--loss);font-weight:900;font-size:clamp(3rem,7.5vw,5rem);line-height:.95;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.per{font-size:1rem;color:var(--ink-2)}
+.per b{color:var(--loss);font-weight:800}
+.lab{font-size:.9rem;font-weight:600;color:var(--ink)}
+
+.cmp{display:grid;gap:18px}
+.cmp h2{margin:0;font-size:1rem;color:var(--ink);font-weight:700}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.92rem}
+.row span:first-child{color:var(--ink)}
+.bar{height:14px;border-radius:7px;background:rgba(36,53,75,.08);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px;background:var(--loss);transition:width .25s ease}
+.row.ai .bar i{background:var(--win)}
+.row b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:800;white-space:nowrap}
+.save{background:var(--win-soft);border-radius:14px;padding:14px 16px;color:var(--ink);font-weight:600}
+.save b{font-weight:800}
+
+details{border-top:1px solid var(--line);padding-top:16px}
+summary{cursor:pointer;list-style:none;font-size:.9rem;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:8px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-weight:800;width:1em}
+details[open] summary::before{content:"−"}
+details .more{display:grid;gap:22px;margin-top:12px}
+.hint{font-size:.8rem;color:var(--ink-2)}
+.fine{font-size:.8rem;color:var(--ink-2);margin:0}
+
+.mail{padding:clamp(18px,3vw,26px);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.mail p{margin:0;color:var(--ink);font-weight:600;max-width:52ch}
+.cta{text-decoration:none;font-weight:700;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.cta:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+@media (max-width:760px){
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .result{order:-1;border-left:0;border-bottom:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header style="display:grid;gap:10px">
+    <h1>What does one video really cost you?</h1>
+    <p class="lede">Put in what you pay per video, how many days a cut takes and how many rounds of notes you give. You pay twice: once in money, once in your own time and waiting.</p>
+  </header>
+
+  <section class="glass calc" aria-label="Editing cost calculator">
+    <div class="inputs">
+      <div class="field">
+        <label for="fee">What you pay per video <output id="fee-o"></output></label>
+        <input type="range" id="fee" min="25" max="600" step="1" value="117">
+      </div>
+      <div class="field">
+        <label for="days">Days a cut takes <output id="days-o"></output></label>
+        <input type="range" id="days" min="1" max="14" step="0.1" value="4.7">
+      </div>
+      <div class="field">
+        <label for="rounds">Rounds of notes you give <output id="rounds-o"></output></label>
+        <input type="range" id="rounds" min="0" max="6" step="1" value="2">
+      </div>
+
+      <details>
+        <summary>Adjust assumptions</summary>
+        <div class="more">
+          <div class="field">
+            <label for="rh">Your hours on each round of notes <output id="rh-o"></output></label>
+            <input type="range" id="rh" min="0.5" max="6" step="0.5" value="3">
+            <span class="hint">Watching the draft and writing the notes.</span>
+          </div>
+          <div class="field">
+            <label for="rd">Days each round adds <output id="rd-o"></output></label>
+            <input type="range" id="rd" min="0.5" max="5" step="0.5" value="1.5">
+            <span class="hint">How long the editor takes to send the fixed version back.</span>
+          </div>
+          <div class="field">
+            <label for="inc">What you make a month <output id="inc-o"></output></label>
+            <input type="range" id="inc" min="1000" max="50000" step="500" value="10000">
+          </div>
+          <div class="field">
+            <label for="hpw">Hours you work a week <output id="hpw-o"></output></label>
+            <input type="range" id="hpw" min="10" max="80" step="1" value="40">
+            <span class="hint">So an hour of your time is worth about <b id="rate-o"></b>. Your time may vary.</span>
+          </div>
+          <div class="field">
+            <label for="vids">Videos a month <output id="vids-o"></output></label>
+            <input type="range" id="vids" min="1" max="60" step="1" value="8">
+          </div>
+          <div class="field">
+            <label for="plan">Claude plan a month <output id="plan-o"></output></label>
+            <input type="range" id="plan" min="20" max="400" step="10" value="200">
+            <span class="hint">The plan Andy runs his edits on is $200 a month.</span>
+          </div>
+          <p class="fine">With Claude, this counts the same rounds of notes and the same hours of your review, and spreads the plan over your videos. It doesn't count the time to set the workflow up. An estimate from your inputs, not a guarantee.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="head">
+        <span class="lab">One video with an editor costs you</span>
+        <span class="big" id="eCost"></span>
+        <div class="per">and <b id="eDays"></b> before it's done</div>
+      </div>
+
+      <div class="cmp">
+        <h2>Dollars per video</h2>
+        <div class="row"><span>Editor</span><div class="bar"><i id="b1"></i></div><b id="v1"></b></div>
+        <div class="row ai"><span>With Claude</span><div class="bar"><i id="b2"></i></div><b id="v2"></b></div>
+        <h2>Time per video</h2>
+        <div class="row"><span>Editor</span><div class="bar"><i id="b3"></i></div><b id="v3"></b></div>
+        <div class="row ai"><span>With Claude</span><div class="bar"><i id="b4"></i></div><b id="v4"></b></div>
+      </div>
+
+      <p class="save" id="save"></p>
+    </div>
+  </section>
+
+  <section class="glass mail" aria-label="Book a call">
+    <p>Want the time back too? Book a free 45-minute call, and we'll see if building this around your brand makes sense for both of us.</p>
+    <a class="cta" href="https://calendly.com/diepdigitalmedia-4upt/45-min-ai-editing-chat" target="_blank" rel="noopener">Book my free call</a>
+  </section>
+</main>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const ids = ['fee','days','rounds','rh','rd','inc','hpw','vids','plan'];
+  const money = n => '$' + Math.round(Math.max(0, n)).toLocaleString('en-US');
+  const num = n => (Math.round(n * 10) / 10).toString();
+  const daysTxt = d => num(d) + (d === 1 ? ' day' : ' days');
+  const hrsTxt = h => num(h) + (h === 1 ? ' hour' : ' hours');
+  const fill = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+
+  function calc() {
+    const v = {};
+    ids.forEach(id => { const el = $(id); v[id] = +el.value; fill(el); });
+    $('fee-o').textContent = money(v.fee);
+    $('days-o').textContent = daysTxt(v.days);
+    $('rounds-o').textContent = v.rounds;
+    $('rh-o').textContent = num(v.rh) + ' h';
+    $('rd-o').textContent = daysTxt(v.rd);
+    $('inc-o').textContent = money(v.inc);
+    $('hpw-o').textContent = v.hpw + ' h';
+    v.rate = v.inc * 12 / (v.hpw * 52);         // a month's pay over the hours in an average month
+    $('rate-o').textContent = money(v.rate) + ' an hour';
+    $('vids-o').textContent = v.vids;
+    $('plan-o').textContent = money(v.plan);
+
+    const review = v.rounds * v.rh;              // your hours on notes, both ways
+    const reviewCost = review * v.rate;
+    const eCost = v.fee + reviewCost;
+    const eDays = v.days + v.rounds * v.rd;
+    const aCost = v.plan / v.vids + reviewCost;
+    const aHours = review;                       // no editor queue: the wait is your own review
+
+    $('eCost').textContent = money(eCost);
+    $('eDays').textContent = daysTxt(eDays);
+
+    const maxC = Math.max(eCost, aCost, 1);
+    $('b1').style.width = (eCost / maxC * 100) + '%';
+    $('b2').style.width = (aCost / maxC * 100) + '%';
+    $('v1').textContent = money(eCost);
+    $('v2').textContent = money(aCost);
+
+    const eH = eDays * 24, maxH = Math.max(eH, aHours, 1);
+    $('b3').style.width = (eH / maxH * 100) + '%';
+    $('b4').style.width = Math.max(aHours / maxH * 100, aHours > 0 ? 1 : 0) + '%';
+    $('v3').textContent = daysTxt(eDays);
+    $('v4').textContent = hrsTxt(aHours) + ' of review';
+
+    const saved = (eCost - aCost) * v.vids;
+    $('save').textContent = saved > 0
+      ? 'At ' + v.vids + ' videos a month, that is ' + money(saved) + ' a month back, and you stop waiting ' + daysTxt(eDays) + ' on an editor.'
+      : 'At these numbers, your editor costs less than the plan. What you get back is the ' + daysTxt(eDays) + ' of waiting, not the money.';
+  }
+  ids.forEach(id => $(id).addEventListener('input', calc));
+  calc();
+}
+</script>
+</body>
+</html>
