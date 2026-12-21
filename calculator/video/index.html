@@ -22,6 +22,7 @@
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{background:var(--canvas)}
 body{margin:0;color:var(--ink-2);font-family:var(--sans);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;
   background:radial-gradient(900px 620px at 12% 6%,var(--wash-blue),transparent 70%),radial-gradient(1000px 700px at 90% 100%,var(--wash-pink),transparent 70%),var(--canvas);background-attachment:fixed;min-height:100vh}
@@ -34,8 +35,10 @@ h1{margin:0;color:var(--ink);font-weight:800;font-size:clamp(1.8rem,3.8vw,2.6rem
 .result{padding:clamp(24px,4vw,40px);border-left:1px solid var(--line);display:grid;gap:22px;align-content:start}
 
 .field{display:grid;gap:10px}
-.field label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.95rem;font-weight:500;color:var(--ink)}
-.field output{font-weight:800;font-size:1.15rem;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.field .lr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.95rem;font-weight:500;color:var(--ink)}
+.field .val{font:inherit;font-weight:800;font-size:1.15rem;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;width:6.2em;flex:none;padding:4px 6px;margin:-4px -6px;border:0;border-bottom:1.5px dashed rgba(36,53,75,.25);border-radius:6px 6px 0 0;background:transparent}
+.field .val:hover{background:rgba(255,255,255,.5)}
+.field .val:focus{outline:none;background:#fff;border-bottom-color:var(--accent);box-shadow:0 0 0 3px rgba(68,109,156,.18)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent)) 0/var(--p,50%) 100% no-repeat,rgba(36,53,75,.12);margin:19px 0;cursor:pointer}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 2px 6px rgba(36,53,75,.2)}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 2px 6px rgba(36,53,75,.2)}
@@ -68,6 +71,24 @@ details .more{display:grid;gap:22px;margin-top:12px}
 .hint{font-size:.8rem;color:var(--ink-2)}
 .fine{font-size:.8rem;color:var(--ink-2);margin:0}
 
+.gate{padding:clamp(20px,3.5vw,32px);display:grid;gap:14px}
+.gate h2{margin:0;color:var(--ink);font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
+.gate p{margin:0}
+.gate form{display:flex;flex-wrap:wrap;gap:10px}
+.gate input[type=email]{flex:1 1 220px;font:inherit;font-size:1rem;color:var(--ink);padding:12px 16px;min-height:48px;border-radius:999px;border:1.5px solid rgba(36,53,75,.18);background:rgba(255,255,255,.85)}
+.gate input[type=email]:focus{outline:3px solid rgba(68,109,156,.35);outline-offset:1px;border-color:var(--accent)}
+.gate button{font:inherit;font-weight:700;cursor:pointer;border:0;background:var(--accent);color:#fff;padding:12px 22px;border-radius:999px;min-height:48px}
+.gate button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.gate .err{color:var(--loss);font-size:.85rem}
+.gate .err:empty{display:none}
+.bd{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.bd th,.bd td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.bd th:first-child,.bd td:first-child{text-align:left;white-space:normal;color:var(--ink)}
+.bd thead th{font-size:.8rem;font-weight:600;color:var(--ink-2)}
+.bd tr.tot td{font-weight:800;color:var(--ink)}
+.bd tr.sec td{padding-top:18px;font-weight:700;color:var(--ink);border-bottom:0}
+.bd tr.gap td{color:var(--win);font-weight:800;border-bottom:0}
+.bd-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .mail{padding:clamp(18px,3vw,26px);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
 .mail p{margin:0;color:var(--ink);font-weight:600;max-width:52ch}
 .cta{text-decoration:none;font-weight:700;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
@@ -76,6 +97,8 @@ details .more{display:grid;gap:22px;margin-top:12px}
 @media (max-width:760px){
   .calc{grid-template-columns:minmax(0,1fr)}
   .result{order:-1;border-left:0;border-bottom:1px solid var(--line)}
+  .bd{font-size:.85rem}
+  .bd th,.bd td{padding:9px 4px}
 }
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -90,15 +113,15 @@ details .more{display:grid;gap:22px;margin-top:12px}
   <section class="glass calc" aria-label="Editing cost calculator">
     <div class="inputs">
       <div class="field">
-        <label for="fee">Sticker price: what you pay per video <output id="fee-o"></output></label>
+        <div class="lr"><label for="fee">Sticker price: what you pay per video</label><input class="val" id="fee-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Sticker price: what you pay per video, type a number"></div>
         <input type="range" id="fee" min="25" max="600" step="1" value="117">
       </div>
       <div class="field">
-        <label for="days">Days a cut takes <output id="days-o"></output></label>
+        <div class="lr"><label for="days">Days a cut takes</label><input class="val" id="days-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Days a cut takes, type a number"></div>
         <input type="range" id="days" min="1" max="14" step="0.1" value="4.7">
       </div>
       <div class="field">
-        <label for="rounds">Rounds of notes you give <output id="rounds-o"></output></label>
+        <div class="lr"><label for="rounds">Rounds of notes you give</label><input class="val" id="rounds-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Rounds of notes you give, type a number"></div>
         <input type="range" id="rounds" min="0" max="6" step="1" value="2">
       </div>
 
@@ -106,32 +129,32 @@ details .more{display:grid;gap:22px;margin-top:12px}
         <summary>Adjust assumptions</summary>
         <div class="more">
           <div class="field">
-            <label for="rh">Your hours on each round of notes <output id="rh-o"></output></label>
+            <div class="lr"><label for="rh">Your hours on each round of notes</label><input class="val" id="rh-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Your hours on each round of notes, type a number"></div>
             <input type="range" id="rh" min="0.5" max="6" step="0.5" value="1">
             <span class="hint">Watching the draft and writing the notes.</span>
           </div>
           <div class="field">
-            <label for="rd">Days each round adds <output id="rd-o"></output></label>
+            <div class="lr"><label for="rd">Days each round adds</label><input class="val" id="rd-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Days each round adds, type a number"></div>
             <input type="range" id="rd" min="0.5" max="5" step="0.5" value="1.5">
             <span class="hint">How long the editor takes to send the fixed version back.</span>
           </div>
           <div class="field">
-            <label for="inc">What you make a month <output id="inc-o"></output></label>
+            <div class="lr"><label for="inc">What you make a month</label><input class="val" id="inc-o" type="text" inputmode="decimal" autocomplete="off" aria-label="What you make a month, type a number"></div>
             <input type="range" id="inc" min="1000" max="50000" step="500" value="10000">
           </div>
           <div class="field">
-            <label for="hpw">Hours you work a week <output id="hpw-o"></output></label>
+            <div class="lr"><label for="hpw">Hours you work a week</label><input class="val" id="hpw-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Hours you work a week, type a number"></div>
             <input type="range" id="hpw" min="10" max="80" step="1" value="40">
-            <span class="hint">So an hour of your time is worth about <b id="rate-o"></b>. Your time may vary.</span>
+            <span class="hint">So your time is worth about <b id="rate-o"></b>. Yours may be higher or lower.</span>
           </div>
           <div class="field">
-            <label for="vids">Videos a month <output id="vids-o"></output></label>
+            <div class="lr"><label for="vids">Videos a month</label><input class="val" id="vids-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Videos a month, type a number"></div>
             <input type="range" id="vids" min="1" max="60" step="1" value="8">
           </div>
           <div class="field">
-            <label for="plan">Claude plan a month <output id="plan-o"></output></label>
+            <div class="lr"><label for="plan">Claude plan a month</label><input class="val" id="plan-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Claude plan a month, type a number"></div>
             <input type="range" id="plan" min="20" max="400" step="10" value="200">
-            <span class="hint">The plan Andy runs his edits on is $200 a month.</span>
+            <span class="hint">I run all my edits on the $200 plan.</span>
           </div>
           <p class="fine">With Claude, this counts the same rounds of notes and the same hours of your review, and spreads the plan over your videos. True cost = the sticker price plus your hours on notes at your hourly value. It doesn't count the time to set the workflow up. An estimate from your inputs, not a guarantee.</p>
         </div>
@@ -159,14 +182,50 @@ details .more{display:grid;gap:22px;margin-top:12px}
     </div>
   </section>
 
+  <section class="glass gate" id="gate" aria-label="Full breakdown">
+    <div id="gate-ask">
+      <h2>Want the full breakdown?</h2>
+      <p>Your numbers by the video, the month and the year, line by line. Put in your email to see it.</p>
+    </div>
+    <form id="gate-form" novalidate>
+      <input type="email" id="gate-email" name="email_address" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
+      <button type="submit">Show my breakdown</button>
+    </form>
+    <p class="err" id="gate-err" role="alert"></p>
+    <div id="bd" hidden>
+      <div class="bd-wrap">
+        <table class="bd">
+          <thead><tr><th scope="col"></th><th scope="col">Per video</th><th scope="col">A month</th><th scope="col">A year</th></tr></thead>
+          <tbody>
+            <tr class="sec"><td colspan="4">With an editor</td></tr>
+            <tr><td>Sticker price</td><td data-k="fee"></td><td data-k="fee" data-m="1"></td><td data-k="fee" data-m="12"></td></tr>
+            <tr><td>Your time on notes</td><td data-k="rev"></td><td data-k="rev" data-m="1"></td><td data-k="rev" data-m="12"></td></tr>
+            <tr class="tot"><td>True cost</td><td data-k="e"></td><td data-k="e" data-m="1"></td><td data-k="e" data-m="12"></td></tr>
+            <tr class="sec"><td colspan="4">With Claude</td></tr>
+            <tr><td>Claude plan</td><td data-k="plan"></td><td data-k="plan" data-m="1"></td><td data-k="plan" data-m="12"></td></tr>
+            <tr><td>Your time on notes</td><td data-k="rev"></td><td data-k="rev" data-m="1"></td><td data-k="rev" data-m="12"></td></tr>
+            <tr class="tot"><td>Cost with Claude</td><td data-k="a"></td><td data-k="a" data-m="1"></td><td data-k="a" data-m="12"></td></tr>
+            <tr class="gap"><td>Difference</td><td data-k="d"></td><td data-k="d" data-m="1"></td><td data-k="d" data-m="12"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine" id="bd-note"></p>
+    </div>
+  </section>
+
   <section class="glass mail" aria-label="Book a call">
     <p>Want the time back too? Book a free 45-minute call, and we'll see if building this around your brand makes sense for both of us.</p>
-    <a class="cta" href="https://calendly.com/diepdigitalmedia-4upt/45-min-ai-editing-chat" target="_blank" rel="noopener">Book my free call</a>
+    <a class="cta" id="cta" href="https://calendly.com/diepdigitalmedia-4upt/45-min-ai-editing-chat" target="_blank" rel="noopener">Book my free call</a>
   </section>
 </main>
 
 <script>
 {
+  // Go-live: put the Kit form ID of this video's opt-in here (the number in app.kit.com/forms/<ID>/...).
+  // Empty = draft: the breakdown opens without sending the email anywhere.
+  const KIT_FORM_ID = '';
+  const LIVE = location.hostname === 'andydiep.com';
+
   const $ = id => document.getElementById(id);
   const ids = ['fee','days','rounds','rh','rd','inc','hpw','vids','plan'];
   const money = n => '$' + Math.round(Math.max(0, n)).toLocaleString('en-US');
@@ -174,28 +233,29 @@ details .more{display:grid;gap:22px;margin-top:12px}
   const daysTxt = d => num(d) + (d === 1 ? ' day' : ' days');
   const hrsTxt = h => num(h) + (h === 1 ? ' hour' : ' hours');
   const fill = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+  const fmt = {
+    fee: money, days: daysTxt, rounds: v => String(v), rh: v => num(v) + ' h', rd: daysTxt,
+    inc: money, hpw: v => v + ' h', vids: v => String(v), plan: money
+  };
+  const count = (path, title) => { try { window.goatcounter && goatcounter.count && goatcounter.count({ path, title, event: true }); } catch (_) {} };
+  let last = {};
 
   function calc() {
     const v = {};
-    ids.forEach(id => { const el = $(id); v[id] = +el.value; fill(el); });
-    $('fee-o').textContent = money(v.fee);
-    $('days-o').textContent = daysTxt(v.days);
-    $('rounds-o').textContent = v.rounds;
-    $('rh-o').textContent = num(v.rh) + ' h';
-    $('rd-o').textContent = daysTxt(v.rd);
-    $('inc-o').textContent = money(v.inc);
-    $('hpw-o').textContent = v.hpw + ' h';
-    v.rate = v.inc * 12 / (v.hpw * 52);         // a month's pay over the hours in an average month
+    ids.forEach(id => {
+      const el = $(id); v[id] = +el.value; fill(el);
+      const box = $(id + '-o'); if (document.activeElement !== box) box.value = fmt[id](v[id]);
+    });
+    v.rate = v.inc * 12 / (v.hpw * 52);          // a year's pay over a year of working hours
     $('rate-o').textContent = money(v.rate) + ' an hour';
-    $('vids-o').textContent = v.vids;
-    $('plan-o').textContent = money(v.plan);
 
-    const review = v.rounds * v.rh;              // your hours on notes, both ways
+    const review = v.rounds * v.rh;               // your hours on notes, both ways
     const reviewCost = review * v.rate;
     const eCost = v.fee + reviewCost;
     const eDays = v.days + v.rounds * v.rd;
-    const aCost = v.plan / v.vids + reviewCost;
-    const aHours = review;                       // no editor queue: the wait is your own review
+    const planShare = v.plan / v.vids;
+    const aCost = planShare + reviewCost;
+    const aHours = review;                        // no editor queue: the wait is your own review
 
     $('eCost').textContent = money(eCost);
     $('eDays').textContent = daysTxt(eDays);
@@ -217,8 +277,70 @@ details .more{display:grid;gap:22px;margin-top:12px}
     $('save').textContent = saved > 0
       ? 'At ' + v.vids + ' videos a month, that is ' + money(saved) + ' a month back, and you stop waiting ' + daysTxt(eDays) + ' on an editor.'
       : 'At these numbers, your editor costs less than the plan. What you get back is the ' + daysTxt(eDays) + ' of waiting, not the money.';
+
+    // full breakdown (per video, a month, a year)
+    last = { fee: v.fee, rev: reviewCost, e: eCost, plan: planShare, a: aCost, d: eCost - aCost, vids: v.vids };
+    document.querySelectorAll('#bd [data-k]').forEach(td => {
+      const per = last[td.dataset.k], m = td.dataset.m;
+      const n = m ? per * v.vids * +m : per;
+      td.textContent = (n < 0 ? '-' : '') + money(Math.abs(n));
+    });
+    $('bd-note').textContent = 'At ' + v.vids + ' videos a month, ' + hrsTxt(review) + ' of notes a video and ' + money(v.rate) + ' an hour for your time. Waiting on an editor: ' + daysTxt(eDays) + ' a video.';
   }
-  ids.forEach(id => $(id).addEventListener('input', calc));
+
+  // typed values: the number boxes and the sliders stay in step
+  ids.forEach(id => {
+    const el = $(id), box = $(id + '-o');
+    el.addEventListener('input', calc);
+    box.addEventListener('focus', () => box.select());
+    const commit = () => {
+      const n = parseFloat(String(box.value).replace(/[^0-9.]/g, ''));
+      if (isFinite(n)) {
+        if (n > +el.max) el.max = n;              // let a typed number go past the slider's end
+        el.value = n;
+      }
+      box.blur(); calc();
+    };
+    box.addEventListener('change', commit);
+    box.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); commit(); } });
+  });
+  let used = false;
+  document.querySelector('.calc').addEventListener('input', () => { if (!used) { used = true; count('calculator-video-used', 'Video calculator used'); } });
+
+  // the email box in front of the full breakdown
+  const open = () => { $('bd').hidden = false; $('gate-form').hidden = true; $('gate-ask').querySelector('p').textContent = 'Your numbers by the video, the month and the year. Change anything above and this updates.'; };
+  try { if (localStorage.getItem('vc-breakdown') === '1') open(); } catch (_) {}
+  $('gate-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('gate-email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('gate-err').textContent = 'That email doesn\'t look right. Check it and try again.'; return; }
+    $('gate-err').textContent = '';
+    if (KIT_FORM_ID) {
+      const body = new FormData(); body.append('email_address', email);
+      try { await fetch('https://app.kit.com/forms/' + KIT_FORM_ID + '/subscriptions', { method: 'POST', body, mode: 'no-cors' }); }
+      catch (_) { $('gate-err').textContent = 'Something went wrong. Try again in a moment.'; return; }
+    }
+    try { localStorage.setItem('vc-breakdown', '1'); } catch (_) {}
+    count('calculator-video-breakdown', 'Video calculator breakdown');
+    open();
+  });
+
+  // carry utm_* from the page URL to the Calendly link, like the home page
+  try {
+    const q = new URLSearchParams(location.search), u = [];
+    q.forEach((val, k) => { if (k.indexOf('utm_') === 0) u.push(k + '=' + encodeURIComponent(val)); });
+    if (u.length) document.querySelectorAll('a[href*="calendly.com"]').forEach(a => { a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + u.join('&'); });
+  } catch (_) {}
+  $('cta').addEventListener('click', () => count('calculator-video-book-click', 'Video calculator book click'));
+
+  // GoatCounter, the site's analytics, counts only on the live domain (not previews)
+  if (LIVE) {
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://deppandy.goatcounter.com/count');
+    document.body.appendChild(s);
+  }
+
   calc();
 }
 </script>

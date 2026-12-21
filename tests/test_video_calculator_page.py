@@ -29,6 +29,27 @@ class VideoCalculatorPageTests(unittest.TestCase):
         self.assertIn("True cost", self.html)
         self.assertNotIn("upfront cost", self.html.lower())
 
+    def test_numbers_can_be_typed(self):
+        for i in ("fee", "days", "rounds", "rh", "rd", "inc", "hpw", "vids", "plan"):
+            self.assertIn(f'id="{i}-o" type="text" inputmode="decimal"', self.html)
+
+    def test_breakdown_sits_behind_the_email_box(self):
+        self.assertIn('id="gate-form"', self.html)
+        self.assertIn('id="bd" hidden', self.html)
+        self.assertIn("https://app.kit.com/forms/", self.html)
+
+    def test_tracked_like_the_rest_of_the_site(self):
+        self.assertIn("https://deppandy.goatcounter.com/count", self.html)
+        self.assertIn("calculator-video-book-click", self.html)
+        self.assertIn("utm_", self.html)
+
+    def test_no_em_dashes_in_copy(self):
+        self.assertNotIn("\u2014", self.html)
+
+    def test_ready_to_go_live_kit_form_is_set(self):
+        """Fails on purpose until the Kit form ID is in. Must pass before merge (merge = live)."""
+        self.assertFalse("const KIT_FORM_ID = '';" in self.html, "Kit form ID not set: the email box would not collect emails")
+
     def test_no_claude_artifact_leftovers(self):
         for leftover in ("claude?.hot", "claude:search"):
             self.assertNotIn(leftover, self.html)
