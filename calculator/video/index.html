@@ -86,6 +86,9 @@ details .more{display:grid;gap:22px;margin-top:12px}
 .cta{text-decoration:none;font-weight:700;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
 .cta:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
+.kit-guard{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(20,28,40,.45)}
+.kit-guard iframe{border:0;border-radius:16px;background:#fff;width:400px;height:500px;max-width:100%;max-height:100%}
+
 @media (max-width:760px){
   .calc{grid-template-columns:minmax(0,1fr)}
   .result{order:-1;border-left:0;border-bottom:1px solid var(--line)}
@@ -284,6 +287,30 @@ details .more{display:grid;gap:22px;margin-top:12px}
   document.querySelector('.calc').addEventListener('input', () => { if (!used) { used = true; count('calculator-video-used', 'Video calculator used'); } });
 
   // the email box: Kit emails the breakdown (Liquid reads the vc_* custom fields) and the skills
+  const gateDone = email => {
+    count('calculator-video-breakdown', 'Video calculator breakdown');
+    $('gate-to').textContent = email;
+    $('gate-ask').hidden = true; $('gate-form').hidden = true; $('gate-done').hidden = false;
+  };
+  const gateFail = btn => { $('gate-err').textContent = 'Something went wrong. Try again in a moment.'; btn.disabled = false; };
+  // Kit sometimes holds a signup for a security check. Show Kit's own check page, the way Kit's embed does, and finish once Kit confirms.
+  const kitGuard = (url, email, btn) => {
+    const wrap = document.createElement('div'); wrap.className = 'kit-guard';
+    const frame = document.createElement('iframe'); frame.src = url; frame.title = 'Kit security check';
+    wrap.appendChild(frame); document.body.appendChild(wrap);
+    const close = () => { window.removeEventListener('message', listen); document.removeEventListener('keydown', esc); wrap.remove(); };
+    const cancel = () => { close(); btn.disabled = false; };
+    function esc(ev) { if (ev.key === 'Escape') cancel(); }
+    function listen(ev) {
+      if (ev.origin !== 'https://app.kit.com' || !ev.data) return;
+      if (ev.data.name === 'ckjs:guard:size') { frame.style.width = ev.data.width + 'px'; frame.style.height = ev.data.height + 'px'; }
+      if (ev.data.name === 'ckjs:guard:confirmed') { close(); gateDone(email); }
+    }
+    window.addEventListener('message', listen);
+    document.addEventListener('keydown', esc);
+    wrap.addEventListener('click', ev => { if (ev.target === wrap) cancel(); });
+  };
+
   $('gate-form').addEventListener('submit', async e => {
     e.preventDefault();
     const email = $('gate-email').value.trim();
@@ -293,12 +320,15 @@ details .more{display:grid;gap:22px;margin-top:12px}
     if (KIT_FORM_ID) {
       const body = new FormData(); body.append('email_address', email); body.append('tags[]', KIT_TAG_ID);
       Object.keys(last).forEach(k => body.append('fields[' + k + ']', last[k]));
-      try { await fetch('https://app.kit.com/forms/' + KIT_FORM_ID + '/subscriptions', { method: 'POST', body, mode: 'no-cors' }); }
-      catch (_) { $('gate-err').textContent = 'Something went wrong. Try again in a moment.'; btn.disabled = false; return; }
+      let res;
+      try {
+        const r = await fetch('https://app.kit.com/forms/' + KIT_FORM_ID + '/subscriptions', { method: 'POST', body, headers: { Accept: 'application/json' } });
+        res = await r.json();
+      } catch (_) { gateFail(btn); return; }
+      if (res && res.status === 'quarantined' && res.url) { kitGuard(res.url, email, btn); return; }
+      if (!res || res.status !== 'success') { gateFail(btn); return; }
     }
-    count('calculator-video-breakdown', 'Video calculator breakdown');
-    $('gate-to').textContent = email;
-    $('gate-ask').hidden = true; $('gate-form').hidden = true; $('gate-done').hidden = false;
+    gateDone(email);
   });
 
   // carry utm_* from the page URL to the Calendly link, like the home page

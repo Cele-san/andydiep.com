@@ -42,6 +42,15 @@ class VideoCalculatorPageTests(unittest.TestCase):
             self.assertIn(f, self.html)
         self.assertNotIn('id="bd"', self.html)
 
+    def test_kit_security_check_is_handled(self):
+        # Kit answers "quarantined" when it wants a security check. A no-cors post hides that
+        # and the visitor sees "Check your inbox" with no signup, so the page must read the reply.
+        self.assertNotIn("no-cors", self.html)
+        self.assertIn("Accept: 'application/json'", self.html)
+        self.assertIn("'quarantined'", self.html)
+        self.assertIn("ckjs:guard:confirmed", self.html)
+        self.assertIn("https://app.kit.com", self.html)
+
     def test_tracked_like_the_rest_of_the_site(self):
         self.assertIn("https://deppandy.goatcounter.com/count", self.html)
         self.assertIn("calculator-video-book-click", self.html)
