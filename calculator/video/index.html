@@ -81,14 +81,6 @@ details .more{display:grid;gap:22px;margin-top:12px}
 .gate button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .gate .err{color:var(--loss);font-size:.85rem}
 .gate .err:empty{display:none}
-.bd{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
-.bd th,.bd td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-.bd th:first-child,.bd td:first-child{text-align:left;white-space:normal;color:var(--ink)}
-.bd thead th{font-size:.8rem;font-weight:600;color:var(--ink-2)}
-.bd tr.tot td{font-weight:800;color:var(--ink)}
-.bd tr.sec td{padding-top:18px;font-weight:700;color:var(--ink);border-bottom:0}
-.bd tr.gap td{color:var(--win);font-weight:800;border-bottom:0}
-.bd-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .mail{padding:clamp(18px,3vw,26px);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
 .mail p{margin:0;color:var(--ink);font-weight:600;max-width:52ch}
 .cta{text-decoration:none;font-weight:700;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
@@ -97,8 +89,6 @@ details .more{display:grid;gap:22px;margin-top:12px}
 @media (max-width:760px){
   .calc{grid-template-columns:minmax(0,1fr)}
   .result{order:-1;border-left:0;border-bottom:1px solid var(--line)}
-  .bd{font-size:.85rem}
-  .bd th,.bd td{padding:9px 4px}
 }
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -185,31 +175,16 @@ details .more{display:grid;gap:22px;margin-top:12px}
   <section class="glass gate" id="gate" aria-label="Full breakdown">
     <div id="gate-ask">
       <h2>Want the full breakdown?</h2>
-      <p>Your numbers by the video, the month and the year, line by line. Put in your email to see it.</p>
+      <p>Your numbers by the video, the month and the year, plus the skills from the video. I'll email them to you.</p>
     </div>
     <form id="gate-form" novalidate>
       <input type="email" id="gate-email" name="email_address" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
-      <button type="submit">Show my breakdown</button>
+      <button type="submit">Email me my breakdown</button>
     </form>
     <p class="err" id="gate-err" role="alert"></p>
-    <div id="bd" hidden>
-      <div class="bd-wrap">
-        <table class="bd">
-          <thead><tr><th scope="col"></th><th scope="col">Per video</th><th scope="col">A month</th><th scope="col">A year</th></tr></thead>
-          <tbody>
-            <tr class="sec"><td colspan="4">With an editor</td></tr>
-            <tr><td>Sticker price</td><td data-k="fee"></td><td data-k="fee" data-m="1"></td><td data-k="fee" data-m="12"></td></tr>
-            <tr><td>Your time on notes</td><td data-k="rev"></td><td data-k="rev" data-m="1"></td><td data-k="rev" data-m="12"></td></tr>
-            <tr class="tot"><td>True cost</td><td data-k="e"></td><td data-k="e" data-m="1"></td><td data-k="e" data-m="12"></td></tr>
-            <tr class="sec"><td colspan="4">With Claude</td></tr>
-            <tr><td>Claude plan</td><td data-k="plan"></td><td data-k="plan" data-m="1"></td><td data-k="plan" data-m="12"></td></tr>
-            <tr><td>Your time on notes</td><td data-k="rev"></td><td data-k="rev" data-m="1"></td><td data-k="rev" data-m="12"></td></tr>
-            <tr class="tot"><td>Cost with Claude</td><td data-k="a"></td><td data-k="a" data-m="1"></td><td data-k="a" data-m="12"></td></tr>
-            <tr class="gap"><td>Difference</td><td data-k="d"></td><td data-k="d" data-m="1"></td><td data-k="d" data-m="12"></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="fine" id="bd-note"></p>
+    <div id="gate-done" hidden>
+      <h2>Check your inbox</h2>
+      <p>Your breakdown is on its way to <b id="gate-to"></b>. Click the button in that email to confirm and get the skills.</p>
     </div>
   </section>
 
@@ -221,9 +196,10 @@ details .more{display:grid;gap:22px;margin-top:12px}
 
 <script>
 {
-  // Go-live: put the Kit form ID of this video's opt-in here (the number in app.kit.com/forms/<ID>/...).
-  // Empty = draft: the breakdown opens without sending the email anywhere.
-  const KIT_FORM_ID = '';
+  // Kit form (landing page) "if-i-wanted-to-edit-videos-10x-faster-in-2027-id-d": its confirmation
+  // email carries the breakdown from the vc_* custom fields and links to the skills.
+  const KIT_FORM_ID = '10365709';
+  const KIT_TAG_ID = '27672031';   // tag "video:edit-videos-10x-faster-2027"
   const LIVE = location.hostname === 'andydiep.com';
 
   const $ = id => document.getElementById(id);
@@ -278,14 +254,14 @@ details .more{display:grid;gap:22px;margin-top:12px}
       ? 'At ' + v.vids + ' videos a month, that is ' + money(saved) + ' a month back, and you stop waiting ' + daysTxt(eDays) + ' on an editor.'
       : 'At these numbers, your editor costs less than the plan. What you get back is the ' + daysTxt(eDays) + ' of waiting, not the money.';
 
-    // full breakdown (per video, a month, a year)
-    last = { fee: v.fee, rev: reviewCost, e: eCost, plan: planShare, a: aCost, d: eCost - aCost, vids: v.vids };
-    document.querySelectorAll('#bd [data-k]').forEach(td => {
-      const per = last[td.dataset.k], m = td.dataset.m;
-      const n = m ? per * v.vids * +m : per;
-      td.textContent = (n < 0 ? '-' : '') + money(Math.abs(n));
-    });
-    $('bd-note').textContent = 'At ' + v.vids + ' videos a month, ' + hrsTxt(review) + ' of notes a video and ' + money(v.rate) + ' an hour for your time. Waiting on an editor: ' + daysTxt(eDays) + ' a video.';
+    // what the breakdown email gets (Kit custom fields), per video, a month and a year
+    const tri = per => { const f = n => (n < 0 ? '-' : '') + money(Math.abs(n)); return f(per) + ' a video, ' + f(per * v.vids) + ' a month, ' + f(per * v.vids * 12) + ' a year'; };
+    last = {
+      vc_inputs: money(v.fee) + ' a video, ' + daysTxt(v.days) + ' a cut, ' + v.rounds + (v.rounds === 1 ? ' round' : ' rounds') + ' of notes at ' + hrsTxt(v.rh) + ' each, ' + v.vids + ' videos a month and ' + money(v.rate) + ' an hour for your time',
+      vc_sticker: tri(v.fee), vc_notes: tri(reviewCost), vc_true_cost: tri(eCost),
+      vc_plan: tri(planShare), vc_claude_cost: tri(aCost), vc_difference: tri(eCost - aCost),
+      vc_wait: daysTxt(eDays) + ' a video'
+    };
   }
 
   // typed values: the number boxes and the sliders stay in step
@@ -307,22 +283,22 @@ details .more{display:grid;gap:22px;margin-top:12px}
   let used = false;
   document.querySelector('.calc').addEventListener('input', () => { if (!used) { used = true; count('calculator-video-used', 'Video calculator used'); } });
 
-  // the email box in front of the full breakdown
-  const open = () => { $('bd').hidden = false; $('gate-form').hidden = true; $('gate-ask').querySelector('p').textContent = 'Your numbers by the video, the month and the year. Change anything above and this updates.'; };
-  try { if (localStorage.getItem('vc-breakdown') === '1') open(); } catch (_) {}
+  // the email box: Kit emails the breakdown (Liquid reads the vc_* custom fields) and the skills
   $('gate-form').addEventListener('submit', async e => {
     e.preventDefault();
     const email = $('gate-email').value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('gate-err').textContent = 'That email doesn\'t look right. Check it and try again.'; return; }
     $('gate-err').textContent = '';
+    const btn = $('gate-form').querySelector('button'); btn.disabled = true;
     if (KIT_FORM_ID) {
-      const body = new FormData(); body.append('email_address', email);
+      const body = new FormData(); body.append('email_address', email); body.append('tags[]', KIT_TAG_ID);
+      Object.keys(last).forEach(k => body.append('fields[' + k + ']', last[k]));
       try { await fetch('https://app.kit.com/forms/' + KIT_FORM_ID + '/subscriptions', { method: 'POST', body, mode: 'no-cors' }); }
-      catch (_) { $('gate-err').textContent = 'Something went wrong. Try again in a moment.'; return; }
+      catch (_) { $('gate-err').textContent = 'Something went wrong. Try again in a moment.'; btn.disabled = false; return; }
     }
-    try { localStorage.setItem('vc-breakdown', '1'); } catch (_) {}
     count('calculator-video-breakdown', 'Video calculator breakdown');
-    open();
+    $('gate-to').textContent = email;
+    $('gate-ask').hidden = true; $('gate-form').hidden = true; $('gate-done').hidden = false;
   });
 
   // carry utm_* from the page URL to the Calendly link, like the home page

@@ -33,10 +33,14 @@ class VideoCalculatorPageTests(unittest.TestCase):
         for i in ("fee", "days", "rounds", "rh", "rd", "inc", "hpw", "vids", "plan"):
             self.assertIn(f'id="{i}-o" type="text" inputmode="decimal"', self.html)
 
-    def test_breakdown_sits_behind_the_email_box(self):
+    def test_breakdown_is_emailed_through_kit(self):
         self.assertIn('id="gate-form"', self.html)
-        self.assertIn('id="bd" hidden', self.html)
-        self.assertIn("https://app.kit.com/forms/", self.html)
+        self.assertIn('id="gate-done" hidden', self.html)
+        self.assertIn('https://app.kit.com/forms/', self.html)
+        for f in ('vc_inputs', 'vc_sticker', 'vc_notes', 'vc_true_cost', 'vc_plan',
+                  'vc_claude_cost', 'vc_difference', 'vc_wait'):
+            self.assertIn(f, self.html)
+        self.assertNotIn('id="bd"', self.html)
 
     def test_tracked_like_the_rest_of_the_site(self):
         self.assertIn("https://deppandy.goatcounter.com/count", self.html)
