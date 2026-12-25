@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your First Five Videos</title>
+<link rel="canonical" href="https://andydiep.com/first-five-videos/">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Same look as andydiep.com/calculator: tokens copied from calculator/video/index.html. Light theme only, like the site. */
+:root{
+  color-scheme:light;
+  --canvas:#dce5eb; --wash-blue:rgba(168,202,228,.55); --wash-pink:rgba(232,205,222,.5);
+  --ink:#24354b; --ink-2:#5a677a; --accent:#446d9c; --win-soft:rgba(68,109,156,.1);
+  --glass-top:rgba(255,255,255,.62); --glass-bottom:rgba(255,255,255,.22); --glass-edge:rgba(255,255,255,.9);
+  --line:rgba(36,53,75,.1); --rule:rgba(36,53,75,.28);
+  --shadow:0 18px 40px rgba(36,53,75,.1),0 2px 6px rgba(36,53,75,.06);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--canvas)}
+body{margin:0;color:var(--ink-2);font-family:var(--sans);font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;
+  background:radial-gradient(900px 620px at 12% 6%,var(--wash-blue),transparent 70%),radial-gradient(1000px 700px at 90% 100%,var(--wash-pink),transparent 70%),var(--canvas);background-attachment:fixed;min-height:100vh}
+.wrap{max-width:900px;margin-inline:auto;padding:clamp(28px,6vw,56px) 16px;display:grid;gap:20px}
+h1,h2,p{margin:0}
+h1{color:var(--ink);font-weight:800;font-size:clamp(1.9rem,4.4vw,2.8rem);letter-spacing:-.03em;line-height:1.08}
+h2{color:var(--ink);font-weight:800;font-size:1.15rem;letter-spacing:-.01em;line-height:1.25}
+header{display:grid;gap:10px;padding-bottom:6px}
+.lede{font-size:1.05rem;max-width:56ch}
+.glass{background:linear-gradient(145deg,var(--glass-top),var(--glass-bottom));border:1.5px solid var(--glass-edge);border-radius:20px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--shadow);padding:clamp(18px,3vw,28px);display:grid;gap:14px;align-content:start}
+.hint{font-size:.9rem}
+label,.lab{color:var(--ink);font-weight:500}
+
+textarea{font:inherit;font-size:1rem;color:var(--ink);width:100%;border:1.5px solid rgba(36,53,75,.18);border-radius:12px;background:rgba(255,255,255,.85);padding:11px 13px;min-height:48px}
+textarea{resize:none;display:block;line-height:1.5;field-sizing:content}
+textarea:focus{outline:3px solid rgba(68,109,156,.35);outline-offset:1px;border-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.fill{display:grid;gap:6px}
+.fill .after{display:none}
+
+.rows{display:grid}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1.7fr);gap:6px 14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.row:last-child{padding-bottom:0}
+.num{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:.95rem;display:grid;place-items:center;margin-top:3px}
+.ask{display:grid;gap:3px}
+textarea.q{font-weight:700;font-size:1.02rem;line-height:1.35;padding:6px 8px;margin:-1px 0 0 -8px;width:calc(100% + 8px);min-height:36px;background:transparent;border:1.5px solid transparent;border-bottom:1.5px dashed rgba(36,53,75,.25);border-radius:6px 6px 0 0;resize:none}
+textarea.q:hover{background:rgba(255,255,255,.5)}
+textarea.q:focus{background:#fff}
+.notes{min-height:76px}
+.proof{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}
+
+.pick{border:0;margin:0;padding:0;display:flex;gap:10px}
+.pick label{cursor:pointer}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label span{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(36,53,75,.3);background:rgba(255,255,255,.85);display:grid;place-items:center;font-weight:700;color:var(--ink)}
+.pick input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+
+.msg{background:var(--win-soft);border-radius:14px;padding:14px 16px;color:var(--ink)}
+.msg b{font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;background:var(--accent);color:#fff;padding:12px 22px;border-radius:999px;min-height:48px}
+button.alt{background:var(--ink)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.nbox i{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.paper{display:none}
+
+@media (max-width:680px){
+  .two{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:34px minmax(0,1fr)}
+  .row .nbox{grid-column:1/-1}
+  .btns button{width:100%}
+}
+
+@page{margin:.4in .55in}
+.pc{display:none}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff}
+  body{font-size:10pt;line-height:1.4;min-height:0}
+  .screen{display:none!important}
+  .paper{display:inline}
+  .wrap{max-width:none;padding:0 1.5pt 0 0;gap:7pt}
+  header{gap:3pt;padding:0}
+  h1{font-size:25pt} .lede{font-size:10.5pt;max-width:none}
+  h2{font-size:12pt} .hint{font-size:9.25pt}
+  .glass{background:#fff;border:1pt solid #c9d5de;border-radius:10pt;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:7pt 12pt 8pt;gap:4pt;break-inside:avoid}
+  .two{grid-template-columns:1fr 1fr;gap:8pt 18pt}
+  textarea,textarea.q,textarea.one,.row .notes{border:0;border-radius:0;background:transparent;padding:0;min-height:0}
+  textarea.one{border-bottom:.75pt solid #8795a5;min-height:20pt;font-size:10pt;line-height:1.3;padding-top:6pt}
+  textarea::placeholder{color:transparent}
+  .fill{grid-template-columns:auto 1fr auto;align-items:end;gap:6pt}
+  .fill .after{display:inline}
+  .row{grid-template-columns:20pt 2.1in minmax(0,1fr);gap:0 9pt;padding:4pt 0 6pt}
+  .num{width:18pt;height:18pt;font-size:9.5pt;margin-top:0}
+  textarea.q{font-size:10.5pt;margin:0;width:100%;overflow:hidden}
+  textarea{height:auto!important}
+  .row .notes{height:48pt!important;overflow:hidden;font-size:10pt;line-height:24pt}
+  .nbox{position:relative;grid-column:auto!important}
+  .nbox i{display:block;position:absolute;left:0;right:0;height:0;border-top:.75pt solid #8795a5}
+  .nbox i:nth-of-type(1){top:23pt} .nbox i:nth-of-type(2){top:47pt}
+  .proof{padding-top:7pt;gap:0}
+  .pick{gap:9pt} .pick{align-items:center} .pick label span{width:23pt;height:23pt;background:#fff;border:1pt solid #8795a5}
+  textarea.has{display:none}
+  .pc.has{display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;color:var(--ink);font-size:10pt;line-height:1.3}
+  .pc.q{font-size:10.5pt;font-weight:700;line-height:1.35}
+  .pc.one{border-bottom:.75pt solid #8795a5;min-height:20pt;padding-top:6pt}
+  .pc.notes{height:auto!important;min-height:48pt;line-height:24pt;overflow:visible}
+  .long i{display:none!important} .long .pc.notes{font-size:9.5pt;line-height:13pt;padding-top:2pt}
+  @supports (font:-apple-system-body){.wrap{zoom:.92}}
+  .msg{padding:7pt 10pt;border-radius:8pt;background:#eaf0f6;font-size:9.75pt}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Your First Five Videos</h1>
+    <p class="lede">Fill in this page and you'll have five videos to film, and you'll know which one to start with.</p>
+  </header>
+
+  <section class="glass">
+    <h2>Who do you want more of?</h2>
+    <div class="two">
+      <div class="fill"><label for="cust">My customer is</label><textarea class="one" id="cust" rows="1" autocomplete="off"></textarea></div>
+      <div class="fill"><label for="sell">They buy <span class="screen">this from me</span></label><textarea class="one" id="sell" rows="1" autocomplete="off"></textarea><span class="after lab">from me.</span></div>
+    </div>
+  </section>
+
+  <section class="glass">
+    <div>
+      <h2>What do they ask before they buy?</h2>
+      <p class="hint">Each question is a video. A few words of notes is enough. Change any that don't fit your business.</p>
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="proof fillp"><label for="proof">What proof can you show? Finished work, or a before and after:</label><textarea class="one" id="proof" rows="1" autocomplete="off"></textarea></div>
+  </section>
+
+  <div class="two">
+    <section class="glass">
+      <h2>Which one do you film first?</h2>
+      <p class="hint">The question a customer asked you most recently.</p>
+      <fieldset class="pick" id="pick"><legend class="vh">Pick the video you film first</legend><span class="paper circ">Circle it:</span></fieldset>
+    </section>
+    <section class="glass">
+      <h2>Where do they go next?</h2>
+      <label class="hint" for="next">At the end of all five videos, I'll send people to</label>
+      <textarea class="one" id="next" rows="1" autocomplete="off"></textarea>
+      <p class="hint">It can be a link, a phone call or an email list.</p>
+    </section>
+  </div>
+
+  <section class="glass">
+    <h2>Turn your notes into something you can say</h2>
+    <p class="hint paper" style="font-size:9.25pt">Fill in the brackets and paste this into Claude, with your notes typed out or a photo of this page:</p>
+    <p class="hint screen">Copy this and paste it into Claude. Your notes go with it.</p>
+    <p class="msg">I sell <b id="m-sell">[what you sell]</b> to <b id="m-cust">[your customer]</b>. Here are my five questions and my notes. Interview me about them. Ask one, then wait for my answer before the next. If I'm vague or I leave something out, ask me about it. Don't make up answers, prices or results. When we're done, give me each answer as short talking points in my own words.</p>
+    <div class="btns screen">
+      <button type="button" id="copy">Copy for Claude</button>
+      <button type="button" class="alt" id="print">Print or save as PDF</button>
+      <span class="hint" id="said" role="status"></span>
+    </div>
+    <p class="hint screen">Your notes stay in this browser. We don't see them.</p>
+  </section>
+</main>
+<script>
+const Q=[["Which one do I need?","Your two or three choices"],["What does it cost?","A range, and what changes it"],["How long does it take?","First call to finished"],["What goes wrong?","What worries them, and how you prevent it"],["How do I tell a good one from a bad one?","What you'd check"]];
+const $=id=>document.getElementById(id), KEY="first-five-videos";
+$("rows").innerHTML=Q.map(([q,h],i)=>`<div class="row"><div class="num" aria-hidden="true">${i+1}</div><div class="ask"><textarea class="q" id="q${i}" rows="1" aria-label="Question ${i+1}, change it if it doesn't fit">${q}</textarea><p class="hint">${h}</p></div><div class="nbox"><i></i><i></i><textarea class="notes" id="n${i}" rows="2" placeholder="Your notes" aria-label="Your notes on question ${i+1}"></textarea></div></div>`).join("");
+$("pick").insertAdjacentHTML("beforeend",Q.map((_,i)=>`<label><input type="radio" name="first" value="${i+1}" aria-label="Question ${i+1}"><span>${i+1}</span></label>`).join(""));
+const F=["cust","sell","proof","next",...Q.flatMap((_,i)=>["q"+i,"n"+i])].map($);
+// Each box has a print copy: a text box can cut off long notes on paper, plain text can't.
+F.forEach(e=>{e.pc=document.createElement("div");e.pc.className="pc "+e.className;e.pc.setAttribute("aria-hidden","true");e.after(e.pc)});
+const copies=()=>F.forEach(e=>{const v=e.value.trim();e.pc.textContent=v;e.classList.toggle("has",!!v);e.pc.classList.toggle("has",!!v);if(e.id[0]==="n"&&e.id!=="next")e.parentNode.classList.toggle("long",v.split("\n").reduce((n,l)=>n+Math.max(1,Math.ceil(l.length/52)),0)>2)});
+const first=()=>document.querySelector("[name=first]:checked")?.value||"";
+const grow=()=>{if(!CSS.supports("field-sizing","content"))document.querySelectorAll("textarea").forEach(t=>{t.style.height="auto";t.style.height=t.scrollHeight+3+"px"})};
+const sync=()=>{$("m-sell").textContent=$("sell").value.trim()||"[what you sell]";$("m-cust").textContent=$("cust").value.trim()||"[your customer]";grow();copies()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({f:Object.fromEntries(F.map(e=>[e.id,e.value])),first:first()}))}catch{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){F.forEach(e=>{if(typeof s.f[e.id]==="string")e.value=s.f[e.id]});const r=document.querySelector(`[name=first][value="${+s.first||0}"]`);if(r)r.checked=true}}catch{}
+document.addEventListener("input",()=>{$("said").textContent="";sync();save()});
+const text=()=>{const L=[document.querySelector(".msg").textContent,""];Q.forEach((_,i)=>L.push(`${i+1}. ${$("q"+i).value.trim()}`,`My notes: ${$("n"+i).value.trim()||"(none yet)"}`));if($("proof").value.trim())L.push("",`Proof I can show: ${$("proof").value.trim()}`);if(first())L.push("",`Start with question ${first()}.`);if($("next").value.trim())L.push("",`At the end of each video I'll send people to: ${$("next").value.trim()}`);return L.join("\n")};
+$("copy").onclick=async()=>{const t=text();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();try{ok=document.execCommand("copy")}catch{}a.remove()}if(ok)count("first-five-videos-copy","Planner copied for Claude");$("said").textContent=ok?"Copied. Now paste it into Claude.":"Couldn't copy. Select the message above and copy it."};
+let printing=false;
+addEventListener("beforeprint",()=>{printing=true;count("first-five-videos-print","Planner printed");$("said").textContent=""});
+$("print").onclick=()=>{printing=false;$("said").textContent="";window.print();setTimeout(()=>{if(!printing)$("said").textContent="Printing is blocked in this app. Tap Copy for Claude to keep your notes, then open this page in Safari or Chrome."},1500)};
+sync();
+// GoatCounter, the site's analytics, counts only on the live domain. It gets the page view and the two button names, never the notes.
+function count(path,title){try{window.goatcounter&&goatcounter.count&&goatcounter.count({path,title,event:true})}catch{}}
+if(location.hostname==="andydiep.com"){const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://deppandy.goatcounter.com/count");document.body.append(g)}
+</script>
+</body>
+</html>
