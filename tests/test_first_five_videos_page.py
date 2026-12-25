@@ -32,7 +32,7 @@ class FirstFiveVideosPageTests(unittest.TestCase):
     def test_print_uses_plain_text_copies_of_the_boxes(self):
         # Text boxes cut long notes off on paper, and Safari prints about 7% larger than Chrome.
         self.assertIn("textarea.has{display:none}", self.html)
-        self.assertIn("@supports (font:-apple-system-body){.wrap{zoom:.9375}}", self.html)
+        self.assertIn("@supports (font:-apple-system-body){.wrap{zoom:.92}}", self.html)
 
     def test_notes_stay_in_the_browser(self):
         self.assertIn("Your notes stay in this browser.", self.html)
