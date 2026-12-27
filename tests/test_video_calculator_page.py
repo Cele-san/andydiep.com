@@ -39,13 +39,22 @@ class VideoCalculatorPageTests(unittest.TestCase):
         self.assertNotIn("el.max = n", self.html)
         self.assertNotIn("replace(/[^0-9.]/g", self.html)  # turned -117 into 117
 
+    def test_breakdown_uses_the_page_tie_and_never_shows_minus_zero(self):
+        self.assertIn("vc_difference: tri(tie ? 0 : perVideo)", self.html)
+        self.assertIn("n < 0 && /[1-9]/.test(t)", self.html)
+
+    def test_spaces_inside_a_number_are_not_removed(self):
+        self.assertIn(".exec(text.trim()", self.html)
+        self.assertNotIn(r"text.replace(/\s/g", self.html)  # turned "117 25" into 11,725
+
     def test_every_typed_number_has_a_limit(self):
         for i in ("fee", "days", "rounds", "rh", "rd", "inc", "hpw", "vids", "plan"):
             self.assertRegex(self.html, rf"\b{i}: \[[\d.]+, \d+\]")
         self.assertIn("Still using ", self.html)
 
     def test_a_tie_has_its_own_sentence(self):
-        self.assertIn("money(eCost) === money(aCost)", self.html)
+        # Judged on the month, so 49 cents on 40 videos ($20 a month) is not called a tie.
+        self.assertIn("const tie = Math.abs(saved) < 0.5", self.html)
         self.assertIn("both cost about the same", self.html)
 
     def test_time_labels_say_what_each_number_is(self):

@@ -252,16 +252,24 @@ details .more{display:grid;gap:22px;margin-top:12px}
     const aCost = planShare + reviewCost;
     const aHours = review;                        // no editor queue: the wait is your own review
 
-    $('eCost').textContent = money(eCost);
-    $('eCost').classList.toggle('long', money(eCost).length > 8);
+    // One rule for the page and the emailed breakdown: a tie is a difference under 50 cents a month
+    // (or under a cent a video). When whole dollars would tell another story, per-video prices show cents.
+    const perVideo = eCost - aCost, saved = perVideo * v.vids;
+    const tie = Math.abs(saved) < 0.5 || Math.round(Math.abs(perVideo) * 100) === 0;
+    const same = money(eCost) === money(aCost);
+    const cents = tie ? !same : same || Math.abs(perVideo) < 0.5;
+    const each = n => cents ? '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : money(n);
+
+    $('eCost').textContent = each(eCost);
+    $('eCost').classList.toggle('long', each(eCost).length > 8);
     $('eDays').textContent = daysTxt(eDays);
     $('sticker').textContent = exactMoney(v.fee);
 
     const maxC = Math.max(eCost, aCost, 1);
     $('b1').style.width = (eCost / maxC * 100) + '%';
     $('b2').style.width = (aCost / maxC * 100) + '%';
-    $('v1').textContent = money(eCost);
-    $('v2').textContent = money(aCost);
+    $('v1').textContent = each(eCost);
+    $('v2').textContent = each(aCost);
 
     const eH = eDays * 24, maxH = Math.max(eH, aHours, 1);
     $('b3').style.width = (eH / maxH * 100) + '%';
@@ -270,8 +278,6 @@ details .more{display:grid;gap:22px;margin-top:12px}
     $('v3').textContent = daysTxt(eDays);
     $('v4').textContent = hrsTxt(aHours);
 
-    const saved = (eCost - aCost) * v.vids;
-    const tie = money(eCost) === money(aCost) || Math.abs(saved) < 0.5;   // a tie as the page shows it
     $('save').textContent = tie
       ? 'At these numbers, both cost about the same. What you get back is the ' + daysTxt(eDays) + ' of waiting, not the money.'
       : saved > 0
@@ -279,18 +285,19 @@ details .more{display:grid;gap:22px;margin-top:12px}
       : 'At these numbers, your editor costs less than the plan. What you get back is the ' + daysTxt(eDays) + ' of waiting, not the money.';
 
     // what the breakdown email gets (Kit custom fields), per video, a month and a year
-    const tri = per => { const f = n => (n < 0 ? '-' : '') + money(Math.abs(n)); return f(per) + ' a video, ' + f(per * v.vids) + ' a month, ' + f(per * v.vids * 12) + ' a year'; };
+    const signed = (n, f) => { const t = f(Math.abs(n)); return (n < 0 && /[1-9]/.test(t) ? '-' : '') + t; };   // never "-$0"
+    const tri = per => signed(per, each) + ' a video, ' + signed(per * v.vids, money) + ' a month, ' + signed(per * v.vids * 12, money) + ' a year';
     last = {
       vc_inputs: exactMoney(v.fee) + ' a video, ' + exactDays(v.days) + ' a cut, ' + v.rounds + (v.rounds === 1 ? ' round' : ' rounds') + ' of notes at ' + exact(v.rh) + (v.rh === 1 ? ' hour' : ' hours') + ' each, ' + vidsTxt(v.vids) + ' and ' + money(v.rate) + ' an hour for your time',
       vc_sticker: tri(v.fee), vc_notes: tri(reviewCost), vc_true_cost: tri(eCost),
-      vc_plan: tri(planShare), vc_claude_cost: tri(aCost), vc_difference: tri(eCost - aCost),
+      vc_plan: tri(planShare), vc_claude_cost: tri(aCost), vc_difference: tri(tie ? 0 : perVideo),
       vc_wait: daysTxt(eDays) + ' a video'
     };
   }
 
-  // "$1,234.56", "1234.56", "4.7 days" and "1 h" are numbers. Anything else is NaN, never a guess.
+  // "$1,234.56", "1234.56", "4.7 days" and "1 h" are numbers. Anything else, "117 25" too, is NaN, never a guess.
   const read = text => {
-    const m = /^(-?)\$?(\d+|\d{1,3}(?:,\d{3})+)?(\.\d*)?(?:h|hours?|days?)?$/i.exec(text.replace(/\s/g, '').replace('\u2212', '-').replace(/^\$-/, '-$'));
+    const m = /^(-?)(?:\$\s*)?(\d+|\d{1,3}(?:,\d{3})+)?(\.\d*)?\s*(?:h|hours?|days?)?$/i.exec(text.trim().replace('\u2212', '-').replace(/^\$-/, '-$'));
     return m ? parseFloat(m[1] + (m[2] || '').replace(/,/g, '') + (m[3] || '')) : NaN;
   };
 
@@ -314,6 +321,14 @@ details .more{display:grid;gap:22px;margin-top:12px}
       return true;
     };
     el.addEventListener('input', () => { val[id] = +el.value; show(); calc(); });
+    // from a typed number between the slider's stops, an arrow key moves one step from that number
+    el.addEventListener('keydown', e => {
+      const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      if (!dir || val[id] === +el.value) return;
+      e.preventDefault();
+      val[id] = Math.min(hi, Math.max(lo, +(val[id] + dir * el.step).toFixed(6)));
+      el.value = val[id]; show(); calc();
+    });
     box.addEventListener('focus', () => box.select());
     box.addEventListener('change', commit);
     box.addEventListener('keydown', e => {
