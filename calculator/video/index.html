@@ -36,7 +36,7 @@ h1{margin:0;color:var(--ink);font-weight:800;font-size:clamp(1.8rem,3.8vw,2.6rem
 
 .field{display:grid;gap:10px}
 .field .lr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.95rem;font-weight:500;color:var(--ink)}
-.field .val{font:inherit;font-weight:800;font-size:1.15rem;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;width:6.2em;flex:none;padding:4px 6px;margin:-4px -6px;border:0;border-bottom:1.5px dashed rgba(36,53,75,.25);border-radius:6px 6px 0 0;background:transparent}
+.field .val{font:inherit;font-weight:800;font-size:1.15rem;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;width:6.8em;flex:none;padding:4px 6px;margin:-4px -6px;border:0;border-bottom:1.5px dashed rgba(36,53,75,.25);border-radius:6px 6px 0 0;background:transparent}
 .field .val:hover{background:rgba(255,255,255,.5)}
 .field .val:focus{outline:none;background:#fff;border-bottom-color:var(--accent);box-shadow:0 0 0 3px rgba(68,109,156,.18)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent)) 0/var(--p,50%) 100% no-repeat,rgba(36,53,75,.12);margin:19px 0;cursor:pointer}
@@ -44,20 +44,26 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 2px 6px rgba(36,53,75,.2)}
 input[type=range]:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
 .field input[type=range]{margin:0}
+.field .val[aria-invalid=true]{color:var(--loss);border-bottom:1.5px solid var(--loss);background:var(--loss-soft)}
+.field .bad{color:var(--loss);font-size:.85rem;font-weight:600}
+.field .bad:empty{display:none}
 
 .head{text-align:center;display:grid;gap:6px}
 .big{display:block;color:var(--loss);font-weight:900;font-size:clamp(3rem,7.5vw,5rem);line-height:.95;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.big.long{font-size:clamp(2rem,4.4vw,3.2rem)}
 .per{font-size:1rem;color:var(--ink-2)}
 .per b{color:var(--loss);font-weight:800}
 .lab{font-size:.9rem;font-weight:600;color:var(--ink)}
 
 .cmp{display:grid;gap:18px}
 .cmp h2{margin:0;font-size:1rem;color:var(--ink);font-weight:700}
-.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.92rem}
+/* label and number on one line, bar full width below: every bar gets the same track, so lengths compare */
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:baseline;font-size:.92rem}
 .row span:first-child{color:var(--ink)}
-.bar{height:14px;border-radius:7px;background:rgba(36,53,75,.08);overflow:hidden}
+.bar{grid-column:1/-1;grid-row:2;height:14px;border-radius:7px;background:rgba(36,53,75,.08);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:7px;background:var(--loss);transition:width .25s ease}
 .row.ai .bar i{background:var(--win)}
+.bar i.some{min-width:2px}
 .row b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:800;white-space:nowrap}
 .save{background:var(--win-soft);border-radius:14px;padding:14px 16px;color:var(--ink);font-weight:600}
 .save b{font-weight:800}
@@ -167,8 +173,9 @@ details .more{display:grid;gap:22px;margin-top:12px}
         <div class="row"><span>Editor, true cost</span><div class="bar"><i id="b1"></i></div><b id="v1"></b></div>
         <div class="row ai"><span>With Claude</span><div class="bar"><i id="b2"></i></div><b id="v2"></b></div>
         <h2>Time per video</h2>
-        <div class="row"><span>Editor</span><div class="bar"><i id="b3"></i></div><b id="v3"></b></div>
-        <div class="row ai"><span>With Claude</span><div class="bar"><i id="b4"></i></div><b id="v4"></b></div>
+        <div class="row"><span>Editor: wait until it's done</span><div class="bar"><i id="b3"></i></div><b id="v3"></b></div>
+        <div class="row ai"><span>With Claude: your time on notes</span><div class="bar"><i id="b4"></i></div><b id="v4"></b></div>
+        <p class="fine">These are two different things: days you wait on the editor, and your own hours on notes. Claude's editing time isn't counted.</p>
       </div>
 
       <p class="save" id="save"></p>
@@ -208,23 +215,32 @@ details .more{display:grid;gap:22px;margin-top:12px}
   const $ = id => document.getElementById(id);
   const ids = ['fee','days','rounds','rh','rd','inc','hpw','vids','plan'];
   const money = n => '$' + Math.round(Math.max(0, n)).toLocaleString('en-US');
+  // inputs are shown exactly as typed; only results are rounded
+  const exact = n => n.toLocaleString('en-US', { maximumFractionDigits: 20 });
+  const exactMoney = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 20 });
+  const exactDays = n => exact(n) + (n === 1 ? ' day' : ' days');
   const num = n => (Math.round(n * 10) / 10).toString();
-  const daysTxt = d => num(d) + (d === 1 ? ' day' : ' days');
-  const hrsTxt = h => num(h) + (h === 1 ? ' hour' : ' hours');
+  const daysTxt = d => num(d) + (num(d) === '1' ? ' day' : ' days');
+  const hrsTxt = h => num(h) + (num(h) === '1' ? ' hour' : ' hours');
+  const vidsTxt = n => exact(n) + (n === 1 ? ' video' : ' videos') + ' a month';
   const fill = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
   const fmt = {
-    fee: money, days: daysTxt, rounds: v => String(v), rh: v => num(v) + ' h', rd: daysTxt,
-    inc: money, hpw: v => v + ' h', vids: v => String(v), plan: money
+    fee: exactMoney, days: exactDays, rounds: exact, rh: v => exact(v) + ' h', rd: exactDays,
+    inc: exactMoney, hpw: v => exact(v) + ' h', vids: exact, plan: exactMoney
   };
+  // the lowest and highest number each box takes (the sliders cover a shorter, everyday range)
+  const limits = {
+    fee: [0, 100000], days: [0.1, 365], rounds: [0, 20], rh: [0, 40], rd: [0, 60],
+    inc: [0, 1000000], hpw: [1, 168], vids: [1, 500], plan: [0, 10000]
+  };
+  const val = {};                                 // the numbers the maths uses: typed ones stay as typed
+  ids.forEach(id => { val[id] = +$(id).value; });
   const count = (path, title) => { try { window.goatcounter && goatcounter.count && goatcounter.count({ path, title, event: true }); } catch (_) {} };
   let last = {};
 
   function calc() {
-    const v = {};
-    ids.forEach(id => {
-      const el = $(id); v[id] = +el.value; fill(el);
-      const box = $(id + '-o'); if (document.activeElement !== box) box.value = fmt[id](v[id]);
-    });
+    const v = Object.assign({}, val);
+    ids.forEach(id => { fill($(id)); $(id).setAttribute('aria-valuetext', fmt[id](v[id])); });
     v.rate = v.inc * 12 / (v.hpw * 52);          // a year's pay over a year of working hours
     $('rate-o').textContent = money(v.rate) + ' an hour';
 
@@ -237,8 +253,9 @@ details .more{display:grid;gap:22px;margin-top:12px}
     const aHours = review;                        // no editor queue: the wait is your own review
 
     $('eCost').textContent = money(eCost);
+    $('eCost').classList.toggle('long', money(eCost).length > 8);
     $('eDays').textContent = daysTxt(eDays);
-    $('sticker').textContent = money(v.fee);
+    $('sticker').textContent = exactMoney(v.fee);
 
     const maxC = Math.max(eCost, aCost, 1);
     $('b1').style.width = (eCost / maxC * 100) + '%';
@@ -248,40 +265,62 @@ details .more{display:grid;gap:22px;margin-top:12px}
 
     const eH = eDays * 24, maxH = Math.max(eH, aHours, 1);
     $('b3').style.width = (eH / maxH * 100) + '%';
-    $('b4').style.width = Math.max(aHours / maxH * 100, aHours > 0 ? 1 : 0) + '%';
+    $('b4').style.width = (aHours / maxH * 100) + '%';
+    $('b4').classList.toggle('some', aHours > 0);  // a tiny share still shows as a sliver
     $('v3').textContent = daysTxt(eDays);
-    $('v4').textContent = hrsTxt(aHours) + ' of review';
+    $('v4').textContent = hrsTxt(aHours);
 
     const saved = (eCost - aCost) * v.vids;
-    $('save').textContent = saved > 0
-      ? 'At ' + v.vids + ' videos a month, that is ' + money(saved) + ' a month back, and you stop waiting ' + daysTxt(eDays) + ' on an editor.'
+    const tie = money(eCost) === money(aCost) || Math.abs(saved) < 0.5;   // a tie as the page shows it
+    $('save').textContent = tie
+      ? 'At these numbers, both cost about the same. What you get back is the ' + daysTxt(eDays) + ' of waiting, not the money.'
+      : saved > 0
+      ? 'At ' + vidsTxt(v.vids) + ', that is ' + money(saved) + ' a month back, and you stop waiting ' + daysTxt(eDays) + ' on an editor.'
       : 'At these numbers, your editor costs less than the plan. What you get back is the ' + daysTxt(eDays) + ' of waiting, not the money.';
 
     // what the breakdown email gets (Kit custom fields), per video, a month and a year
     const tri = per => { const f = n => (n < 0 ? '-' : '') + money(Math.abs(n)); return f(per) + ' a video, ' + f(per * v.vids) + ' a month, ' + f(per * v.vids * 12) + ' a year'; };
     last = {
-      vc_inputs: money(v.fee) + ' a video, ' + daysTxt(v.days) + ' a cut, ' + v.rounds + (v.rounds === 1 ? ' round' : ' rounds') + ' of notes at ' + hrsTxt(v.rh) + ' each, ' + v.vids + ' videos a month and ' + money(v.rate) + ' an hour for your time',
+      vc_inputs: exactMoney(v.fee) + ' a video, ' + exactDays(v.days) + ' a cut, ' + v.rounds + (v.rounds === 1 ? ' round' : ' rounds') + ' of notes at ' + exact(v.rh) + (v.rh === 1 ? ' hour' : ' hours') + ' each, ' + vidsTxt(v.vids) + ' and ' + money(v.rate) + ' an hour for your time',
       vc_sticker: tri(v.fee), vc_notes: tri(reviewCost), vc_true_cost: tri(eCost),
       vc_plan: tri(planShare), vc_claude_cost: tri(aCost), vc_difference: tri(eCost - aCost),
       vc_wait: daysTxt(eDays) + ' a video'
     };
   }
 
-  // typed values: the number boxes and the sliders stay in step
+  // "$1,234.56", "1234.56", "4.7 days" and "1 h" are numbers. Anything else is NaN, never a guess.
+  const read = text => {
+    const m = /^(-?)\$?(\d+|\d{1,3}(?:,\d{3})+)?(\.\d*)?(?:h|hours?|days?)?$/i.exec(text.replace(/\s/g, '').replace('\u2212', '-').replace(/^\$-/, '-$'));
+    return m ? parseFloat(m[1] + (m[2] || '').replace(/,/g, '') + (m[3] || '')) : NaN;
+  };
+
+  // The box shows the number in use. A number the page can't use stays in the box, marked, and the
+  // last good number stays in the maths until it is fixed.
   ids.forEach(id => {
-    const el = $(id), box = $(id + '-o');
-    el.addEventListener('input', calc);
-    box.addEventListener('focus', () => box.select());
+    const el = $(id), box = $(id + '-o'), [lo, hi] = limits[id];
+    const bad = document.createElement('span');
+    bad.className = 'bad'; bad.id = id + '-e'; bad.setAttribute('role', 'alert');
+    el.before(bad); box.setAttribute('aria-describedby', bad.id);
+    const show = () => { box.value = fmt[id](val[id]); box.removeAttribute('aria-invalid'); bad.textContent = ''; };
     const commit = () => {
-      const n = parseFloat(String(box.value).replace(/[^0-9.]/g, ''));
-      if (isFinite(n)) {
-        if (n > +el.max) el.max = n;              // let a typed number go past the slider's end
-        el.value = n;
+      const n = read(box.value);
+      if (!(n >= lo && n <= hi)) {
+        box.setAttribute('aria-invalid', 'true');
+        bad.textContent = 'Type a number from ' + fmt[id](lo) + ' to ' + fmt[id](hi) + '. Still using ' + fmt[id](val[id]) + '.';
+        return false;
       }
-      box.blur(); calc();
+      val[id] = n; el.value = n;                  // the slider rests at its nearest stop
+      show(); calc();
+      return true;
     };
+    el.addEventListener('input', () => { val[id] = +el.value; show(); calc(); });
+    box.addEventListener('focus', () => box.select());
     box.addEventListener('change', commit);
-    box.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); commit(); } });
+    box.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); if (commit()) box.blur(); else box.select(); }
+      if (e.key === 'Escape') { show(); box.select(); }
+    });
+    show();
   });
   let used = false;
   document.querySelector('.calc').addEventListener('input', () => { if (!used) { used = true; count('calculator-video-used', 'Video calculator used'); } });

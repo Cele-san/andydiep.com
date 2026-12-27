@@ -33,6 +33,26 @@ class VideoCalculatorPageTests(unittest.TestCase):
         for i in ("fee", "days", "rounds", "rh", "rd", "inc", "hpw", "vids", "plan"):
             self.assertIn(f'id="{i}-o" type="text" inputmode="decimal"', self.html)
 
+    def test_typed_numbers_are_used_as_typed(self):
+        # The maths reads val, not the slider, which snaps to its step and clamps to its range.
+        self.assertIn("const v = Object.assign({}, val);", self.html)
+        self.assertNotIn("el.max = n", self.html)
+        self.assertNotIn("replace(/[^0-9.]/g", self.html)  # turned -117 into 117
+
+    def test_every_typed_number_has_a_limit(self):
+        for i in ("fee", "days", "rounds", "rh", "rd", "inc", "hpw", "vids", "plan"):
+            self.assertRegex(self.html, rf"\b{i}: \[[\d.]+, \d+\]")
+        self.assertIn("Still using ", self.html)
+
+    def test_a_tie_has_its_own_sentence(self):
+        self.assertIn("money(eCost) === money(aCost)", self.html)
+        self.assertIn("both cost about the same", self.html)
+
+    def test_time_labels_say_what_each_number_is(self):
+        self.assertIn("Editor: wait until it's done", self.html)
+        self.assertIn("With Claude: your time on notes", self.html)
+        self.assertIn("Claude's editing time isn't counted.", self.html)
+
     def test_breakdown_is_emailed_through_kit(self):
         self.assertIn('id="gate-form"', self.html)
         self.assertIn('id="gate-done" hidden', self.html)
