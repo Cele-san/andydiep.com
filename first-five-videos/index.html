@@ -106,7 +106,7 @@ $("copy").onclick=async()=>{const t=$("prompt").textContent;let ok=false;
   try{await navigator.clipboard.writeText(t);ok=true}catch{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity=0;document.body.append(a);a.select();try{ok=document.execCommand("copy")}catch{}a.remove()}
   clearTimeout(back);
   if(ok){count("first-five-videos-copy","Prompt copied");$("copy").textContent="Copied";$("said").textContent="Now paste it into a new AI chat.";back=setTimeout(()=>{$("copy").textContent="Copy prompt"},4000)}
-  else{getSelection().selectAllChildren($("prompt"));$("said").textContent="Couldn't copy. The prompt is selected, so copy it from there."}};
+  else{$("copy").textContent="Copy prompt";getSelection().selectAllChildren($("prompt"));$("said").textContent="Couldn't copy. The prompt is selected, so copy it from there."}};
 // GoatCounter, the site's analytics, counts only on the live domain. It gets the page view and the button name.
 function count(path,title){try{window.goatcounter&&goatcounter.count&&goatcounter.count({path,title,event:true})}catch{}}
 if(location.hostname==="andydiep.com"){const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://deppandy.goatcounter.com/count");document.body.append(g)}
