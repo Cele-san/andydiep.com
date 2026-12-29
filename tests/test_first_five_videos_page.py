@@ -24,6 +24,13 @@ class FirstFiveVideosPageTests(unittest.TestCase):
         self.assertTrue(prompt.startswith("Help me plan the first five YouTube videos for my business."))
         self.assertNotIn("planner", self.html.lower())
 
+    def test_promises_up_to_five_videos(self):
+        intro = self.html.split("<body>")[1].split('<pre id="prompt">')[0]
+        self.assertIn("up to five videos to film", intro)
+        self.assertNotIn("have five videos", intro)
+        self.assertNotIn("10 to 15 minutes", self.html)
+        self.assertIn("If fewer than five work, give only those and name the gap.", self.html)
+
     def test_copy_says_when_it_is_blocked(self):
         self.assertIn("navigator.clipboard.writeText", self.html)
         self.assertIn('execCommand("copy")', self.html)
