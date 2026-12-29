@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +28,28 @@ class LandingPageTests(unittest.TestCase):
 
     def test_carles_last_initial_only(self):
         self.assertIn("Carles A.", self.html)
+
+    # ---- the two ways from here to the calculator, and the way back ----
+    def test_results_section_links_to_the_calculator(self):
+        quote = self.html.index("agency owner and coaching client</cite></blockquote>")
+        section = self.html[quote:self.html.index("</section>", quote)]
+        links = re.findall(r'<a [^>]*href="/calculator/"[^>]*>', section)
+        self.assertEqual(len(links), 1)
+        self.assertIn('data-goatcounter-click="calculator-link-results"', links[0])
+
+    def test_footer_links_to_the_calculator(self):
+        footer = self.html[self.html.index("<footer"):self.html.index("</footer>")]
+        self.assertEqual(footer.count('href="/calculator/"'), 1)
+
+    def test_calculator_comes_back_to_one_booking_step(self):
+        self.assertTrue((ROOT / "calculator" / "index.html").is_file())
+        self.assertEqual(len(re.findall(r'\bid="step-2"', self.html)), 1)
+
+    def test_results_link_can_wrap_on_a_narrow_phone(self):
+        rule = re.search(r"\.calc-link a\{([^}]*)\}", self.html).group(1)
+        self.assertNotIn("nowrap", rule)
+        for wanted in ("white-space:normal", "min-width:0", "overflow-wrap:anywhere"):
+            self.assertIn(wanted, rule)
 
 
 if __name__ == "__main__":
