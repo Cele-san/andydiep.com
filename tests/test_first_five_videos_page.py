@@ -21,7 +21,7 @@ class FirstFiveVideosPageTests(unittest.TestCase):
         for q in ("Which one do I need?", "What does it cost?", "How long does it take?",
                   "What goes wrong?", "How do I tell a good one from a bad one?"):
             self.assertIn(q, prompt)
-        self.assertTrue(prompt.startswith("Help me plan the first five YouTube videos for my business."))
+        self.assertTrue(prompt.startswith("Help me plan up to five YouTube videos for my business."))
         self.assertNotIn("planner", self.html.lower())
 
     def test_promises_up_to_five_videos(self):
@@ -30,6 +30,8 @@ class FirstFiveVideosPageTests(unittest.TestCase):
         self.assertNotIn("have five videos", intro)
         self.assertNotIn("10 to 15 minutes", self.html)
         self.assertIn("If fewer than five work, give only those and name the gap.", self.html)
+        self.assertIn("If nothing is filmable, give only one thing to try", self.html)
+        self.assertIn("one thing to try first", intro)
 
     def test_copy_says_when_it_is_blocked(self):
         self.assertIn("navigator.clipboard.writeText", self.html)

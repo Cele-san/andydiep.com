@@ -45,7 +45,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <main class="wrap">
   <header>
     <h1>Your First Five Videos</h1>
-    <p>Paste this prompt into an AI chat and it will interview you about your business, one question at a time. When you finish, you'll have up to five videos to film and know which one to start with.</p>
+    <p>Paste this prompt into an AI chat and it will interview you about your business, one question at a time. When you finish, you'll have up to five videos to film and know which one to start with. If there isn't enough to plan a video yet, it gives you one thing to try first.</p>
   </header>
   <section aria-label="How it works" style="display:grid;gap:14px">
     <p>A prompt is just a message you paste into an AI chat.</p>
@@ -57,12 +57,12 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   </section>
   <section aria-label="Good to know" style="display:grid;gap:12px">
     <p>How long it takes depends on your answers. It works in a plain chat, with no files or extra tools. If a free version makes you stop for a while, come back to the same chat and carry on.</p>
-    <p>AI can get things wrong, so read the plan over before you film and fix anything that isn't right for your business.</p>
+    <p>AI can get things wrong, so read the plan over before you film and fix anything that isn't right for your business. Skip any video you can't answer yet.</p>
   </section>
   <section class="glass" aria-labelledby="h-prompt">
     <div class="top"><h2 id="h-prompt">The prompt</h2><button type="button" id="copy">Copy prompt</button></div>
     <p id="said" role="status"></p>
-    <pre id="prompt">Help me plan the first five YouTube videos for my business. Interview me one question at a time, then turn my answers into a plan.
+    <pre id="prompt">Help me plan up to five YouTube videos for my business. Interview me one question at a time, then turn my answers into a plan.
 
 Use plain words and short messages. Skip jargon and long dashes.
 
@@ -85,14 +85,14 @@ Ask about 10 main questions in this order, adapted to my business:
 - Proof I can show (finished work, or a before and after).
 - Where to send people at the end (a link, phone call or email list).
 
-Skip what I already answered. If an answer is vague or very short, ask one follow-up, then move on and mark the gap. No nagging.
+Skip what I already answered. If an answer is vague or very short, ask one follow-up, then move on and mark the gap. No nagging. After three replies in a row with no new information, end the interview. Use what you have. If nothing is filmable, give only one thing to try and a sentence to come back with.
 
 If I'm stuck or don't know, give two or three examples for my business and ask which is closest or if it's something else. Never pick for me. If I have no business or topic yet, help me name one the same way. If I still have neither after that follow-up, stop without a plan. Give me one thing to try and a sentence to come back with.
 
 Never make up facts, prices, results, customer stories or claims about what customers think. Write "[you fill in]" for anything missing. No promises about views, customers or growth.
 
 Finish with a plan I can copy in one go:
-- Five videos: a working title in the customer's words (keep their recent question in their words), why it's worth making (only from what I said, never guessing what customers think), and points from my answers. For each, suggest one different phone shot I can make this week with what I have. Label demos as examples. Never imply someone asked unless I said so.
+- Up to five videos. Before listing them, merge any two with the same main answer or demonstration, even if the titles differ. Keep the exact recent question when merging. Drop any video whose main answer is missing. For each: a working title in the customer's words (keep their recent question in their words), why it's worth making (only from what I said, never guessing what customers think), and points from my answers. For each, suggest one different phone shot I can make this week with what I have. Label demos as examples. A quoted question alone does not prove a customer asked it. Never imply someone asked unless I said so.
 - Which one to film first: the question a customer asked me most recently, as long as it's about something I'm really good at (if not, the one from the five that is).
 - Next step for video one this week: talk through the points on my phone and show the proof.
 - Where to send people.
