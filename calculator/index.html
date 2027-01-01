@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23DCE5EB'/%3E%3Cpath d='M16 6 C17.4 11.6 24 14.4 24 14.4 C24 14.4 18.4 17.2 16 24 C13.6 17.2 8 14.4 8 14.4 C8 14.4 14.6 11.6 16 6 Z' fill='%2383465F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
 <style>
 /* Layout: one focal red number; four sliders beside it; everything else tucked into "Adjust assumptions". Pixel Glass, single frosted theme by design. */
 :root{
@@ -74,6 +74,16 @@ details .more{display:grid;gap:22px;margin-top:20px}
   .calc{grid-template-columns:minmax(0,1fr)}
   .result{order:-1;border-left:0;border-bottom:1px solid var(--line)}
 }
+/* Look (Andy, Dec 31): same as the home page. Colours: Mindful Palettes no. 254 by Alex Cristache. This block goes last so it wins. */
+:root{--canvas:#F6F4F5;--ink:#051040;--ink-2:#2D365F;--accent:#922724;--loss:#922724;--loss-soft:rgba(255,255,255,.35);--line:rgba(5,16,64,.16);--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+html{background:#F6F4F5}body{background:none}
+.glass{border:0;border-radius:24px;background:#fff;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.calc{overflow:hidden}.result{background:#ECBCB2;border:0!important}.kicker{color:#051040}
+h1{font-weight:600;letter-spacing:-.035em}.big{font-weight:600}.pair b,.per b,.field output{font-weight:700}
+input[type=range]{background:linear-gradient(#051040,#051040) 0/var(--p,50%) 100% no-repeat,#D3D8EB}
+input[type=range]::-webkit-slider-thumb{background:#051040;border:0;box-shadow:0 0 0 5px rgba(168,177,215,.45)}
+input[type=range]::-moz-range-thumb{background:#051040;border:0;box-shadow:0 0 0 5px rgba(168,177,215,.45)}
+.mail{background:#A8B1D7}.mail .cta{background:#051040;color:#F6F4F5;border-radius:12px}
 </style>
 </head>
 <body>
@@ -81,7 +91,7 @@ details .more{display:grid;gap:22px;margin-top:20px}
 <main class="wrap">
   <header style="display:grid;gap:10px">
     <h1>How much profit is editing costing you?</h1>
-    <p class="lede">Move the four sliders. The red number is what you lose each year.</p>
+    <p class="lede">Move the four sliders. The big number is what you lose each year.</p>
   </header>
 
   <section class="glass calc" aria-label="Editing cost calculator">
@@ -132,7 +142,7 @@ details .more{display:grid;gap:22px;margin-top:20px}
       </div>
       <div class="pair">
         <div><b id="hoursLost">5 hrs</b><span>of your week lost</span></div>
-        <div><b id="payback">2.9 mo</b><span>to pay back a $3,000 build</span></div>
+        <div><b id="payback">3.9 mo</b><span>to pay back a $4,000 build</span></div>
       </div>
     </div>
   </section>
@@ -164,7 +174,7 @@ details .more{display:grid;gap:22px;margin-top:20px}
     $('year').textContent=money(lost*12);
     var h=Math.round(v.hours*v.save/100*10)/10;
     $('hoursLost').textContent=(h%1===0?h.toFixed(0):h.toFixed(1))+' hrs';
-    var m=lost>0?3000/lost:Infinity;
+    var m=lost>0?4000/lost:Infinity;
     $('payback').textContent=!isFinite(m)?'—':(m<1?'<1 mo':m.toFixed(1)+' mo');
   }
   ids.forEach(function(id){$(id).addEventListener('input',calc);});

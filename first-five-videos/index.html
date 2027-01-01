@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
 <style>
 /* Same look as andydiep.com/calculator: tokens copied from calculator/video/index.html. Light theme only, like the site. */
 :root{
@@ -113,6 +113,19 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   .long i{display:none!important} .long .pc.notes{font-size:9.5pt;line-height:13pt;padding-top:2pt}
   @supports (font:-apple-system-body){.wrap{zoom:.92}}
   .msg{padding:7pt 10pt;border-radius:8pt;background:#eaf0f6;font-size:9.75pt}
+}
+/* Look (Andy, Dec 31): same as the home page. Colours: Mindful Palettes no. 254 by Alex Cristache. This block goes last so it wins. */
+@media screen{
+:root{--canvas:#F6F4F5;--ink:#051040;--ink-2:#2D365F;--accent:#051040;--win-soft:#fff;--line:rgba(5,16,64,.16);--rule:rgba(5,16,64,.3);--sans:"Geist",system-ui,sans-serif}
+html{background:#F6F4F5}body{background:none}
+.glass{border:0;border-radius:24px;background:#fff;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+main>.glass:first-of-type{background:#A8B1D7}.two>.glass:first-child{background:#ECBCB2}.two>.glass:last-child{background:#EAAA62}main>.glass:last-of-type{background:#A8B1D7}
+h1{font-weight:600;letter-spacing:-.035em}h2{font-weight:600}.hint{color:#1F2953}
+textarea{background:#fff;border-color:rgba(5,16,64,.45)}textarea::placeholder{color:#515A80;opacity:1}
+textarea:focus{outline-color:#922724;border-color:#922724}
+textarea.q:hover{background:#F6F4F5}
+.num{background:#922724;color:#F6F4F5}.pick label span{background:#fff;border-color:rgba(5,16,64,.5)}.pick input:checked+span{background:#922724;border-color:#922724;color:#F6F4F5}
+button{background:#051040;color:#F6F4F5;border-radius:12px}button.alt{background:#fff;color:#051040}
 }
 </style>
 </head>

@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://calendly.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"></noscript>
 <style>
 /* Pixel Glass, adapted from 1080p frames to a web page. Frosted canvas with two washes,
    glass holds the content, the pixel field holds the mood (hero foot and page foot only).
@@ -323,10 +323,9 @@ body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 .sheet .vsl.glass{border:0;padding:0;box-shadow:0 8px 28px rgba(30,40,60,.12);border-radius:12px}
 @media (max-width:640px){.sheet{margin:10px 8px 16px;border-radius:18px}}
 
-/* Narrower sheet + pixel swarm background (Andy, Oct 30). */
+/* Narrower sheet (Andy, Oct 30). */
 body{background:linear-gradient(90deg,#f5fbff 0%,#edf8ff 100%);background-attachment:fixed}
 .sheet{max-width:1040px;margin:30px auto 32px;position:relative;z-index:1}
-#swarm{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block}
 .review-bar{position:relative;z-index:2}
 @media (max-width:1088px){.sheet{margin:26px 16px 24px}}
 @media (max-width:640px){.sheet{margin:22px 8px 16px}}
@@ -352,6 +351,47 @@ body{background:linear-gradient(90deg,#f5fbff 0%,#edf8ff 100%);background-attach
 .calc-link p{margin:0;color:var(--pg-ink);font-weight:600}
 .calc-link a{color:var(--pg-berry);font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;white-space:normal;min-width:0;overflow-wrap:anywhere}
 footer .calc-foot{margin-left:auto;color:var(--pg-ink-2);font-weight:500;text-decoration:none}
+
+/* Look (Andy, Dec 31): white page, navy text, one colour block at a time. Colours: Mindful Palettes no. 254 by Alex Cristache.
+   white F6F4F5, orange EAAA62, peach ECBCB2, red 922724, blue A8B1D7, navy 051040. This block goes last so it wins. */
+:root{color-scheme:light;--f-sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--pg-radius:24px}
+body{margin:0;background:none;color:var(--pg-ink-2)}body::before{content:none}
+.sheet{background:none;border:0;box-shadow:none;max-width:none;width:auto;margin:0;padding:0;border-radius:0;overflow:visible}
+h1,h2,h3{color:var(--pg-ink);letter-spacing:-.035em}h1 .hl{background:none;color:var(--win)}
+.hero,.section,body>.sheet>footer,footer{background:var(--bg);color:var(--pg-ink-2)}
+main>.section{margin:0;padding-top:clamp(4rem,8vw,6.5rem);padding-bottom:clamp(4rem,8vw,6.5rem);border:0}
+.hero{padding-bottom:clamp(4rem,8vw,6rem)}.top{--pg-ink:var(--tink)}
+footer{margin:0;padding-top:2.2rem;padding-bottom:2.2rem;border:0}footer a{color:var(--pg-ink)!important}.wordmark::before{content:none}
+.eyebrow,.step span{color:var(--acc)}.step{color:var(--pg-ink)}
+.glass,.sheet .glass,.calc-link{border:0;box-shadow:none;background:var(--soft);border-radius:24px;-webkit-backdrop-filter:none;backdrop-filter:none}.sheet .glass::before,.calc-link::before{content:none}
+.sheet .vsl.glass{padding:0;background:none}.sheet .vsl .player{border-radius:24px}.strip .glass{border-radius:18px}
+.calc-link{padding:1.2rem 1.5rem}.calc-link a{color:var(--acc)}
+.btn{background:var(--btn);color:var(--btxt);border-radius:12px}.btn:hover{background:var(--btn);filter:brightness(1.08)}
+.btn.ghost{background:var(--btn);color:var(--btxt);border:0}.btn.ghost:hover{background:var(--btn)}
+.skip{background:#922724;color:#F6F4F5}
+details,.faq details:last-child{border-color:var(--ln)}summary{color:var(--pg-ink)}
+.ba-col{border-top-color:var(--acc)}.ba-label{color:var(--acc)}.ba-col.after{border-top-color:var(--win)}.ba-col.after .ba-label{color:var(--win)}
+.ba-big{font-size:clamp(1.6rem,3vw,2rem);letter-spacing:-.03em}.ba-quote{font-size:1.35rem}.ba-quote span{display:block;color:var(--pg-ink-2);font-size:1.05rem}.ba-quote b{font-weight:600}
+.ba-src{font-size:.9rem}.ba-src a{color:var(--acc);text-underline-offset:3px}
+.real-photo img{border:0;border-radius:20px}.real-photo figcaption{color:var(--pg-ink-2)}.andy-photo{box-shadow:none}
+.ticks li::before,.ticks.no li::before{box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23F6F4F5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat,#922724}
+.ticks.no li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8h7' stroke='%23F6F4F5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/80% no-repeat,#051040}
+.calendly-inline-widget{background:#fff;color-scheme:light}.calendly-inline-widget::before{border-color:rgba(5,16,64,.2);border-top-color:#922724}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+html{background:#F6F4F5}
+.sheet .hero{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+.sheet .proof{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+.sheet .oncall{--bg:#A8B1D7;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#A8B1D7);--acc:#051040;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#BDC4E2;--ln:color-mix(in srgb,#051040 28%,#A8B1D7)}
+.sheet #about{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+.sheet .program{--bg:#ECBCB2;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#ECBCB2);--acc:#922724;--win:#922724;--btn:#922724;--btxt:#F6F4F5;--soft:#F4D3CB;--ln:color-mix(in srgb,#051040 28%,#ECBCB2)}
+.sheet .fit{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+.sheet .booking{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+.sheet .faq{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+.sheet .guarantee{--bg:#EAAA62;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#EAAA62);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#F0BF87;--ln:color-mix(in srgb,#051040 28%,#EAAA62)}
+.sheet .ready{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+footer{--bg:#051040;--pg-ink:#F6F4F5;--pg-ink-2:color-mix(in srgb,#F6F4F5 84%,#051040);--acc:#A8B1D7;--win:#ECBCB2;--btn:#ECBCB2;--btxt:#051040;--soft:#101B52;--ln:color-mix(in srgb,#F6F4F5 28%,#051040)}
+.top{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+.sheet .proof{padding-top:1rem}.sheet .guarantee .glass.card{background:none;padding-left:0;padding-right:0}.sheet .fit,.sheet .faq{--soft:#fff}
 </style>
 
 </head>
@@ -359,37 +399,6 @@ footer .calc-foot{margin-left:auto;color:var(--pg-ink-2);font-weight:500;text-de
 <a class="skip" href="#main">Skip to content</a>
 
 
-<canvas id="swarm" aria-hidden="true"></canvas>
-<script>
-/* Pixel swarm: small square pixels drift on the back layer and scatter away from the cursor, then settle back. */
-(function(){
-  var cv=document.getElementById('swarm'); if(!cv||!cv.getContext) return;
-  var ctx=cv.getContext('2d'), dpr=1, W=0,H=0, P=[];
-  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var mouse={x:-9999,y:-9999};
-  var cols=['#a855f7','#7c6cf2','#3b82f6','#60a5fa'];
-  function size(){W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.round(Math.min(260,W*H/7000)); P=[];
-    for(var i=0;i<n;i++){var x=Math.random()*W,y=Math.random()*H;P.push({x:x,y:y,hx:x,hy:y,vx:0,vy:0,s:2+Math.random()*2.5,c:cols[i%cols.length],a:.18+Math.random()*.32,ph:Math.random()*6.28});}P.sort(function(a,b){return a.c<b.c?-1:a.c>b.c?1:0;});}
-  function step(t){
-    ctx.clearRect(0,0,W,H);
-    for(var i=0;i<P.length;i++){var p=P[i];
-      var tx=p.hx+Math.cos(t/2400+p.ph)*14, ty=p.hy+Math.sin(t/3100+p.ph)*14;
-      var dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy, R=140;
-      if(d2<R*R){var d=Math.sqrt(d2)||1, f=(R-d)/R*2.2; p.vx+=dx/d*f; p.vy+=dy/d*f;}
-      p.vx+=(tx-p.x)*.012; p.vy+=(ty-p.y)*.012; p.vx*=.9; p.vy*=.9; p.x+=p.vx; p.y+=p.vy;
-      ctx.globalAlpha=p.a; if(ctx.fillStyle!==p.c) ctx.fillStyle=p.c; ctx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s);}
-    ctx.globalAlpha=1;
-    if(!still) requestAnimationFrame(step);
-  }
-  window.addEventListener('resize',size);
-  window.addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY;},{passive:true});
-  window.addEventListener('pointerleave',function(){mouse.x=-9999;mouse.y=-9999;});
-  document.addEventListener('mouseleave',function(){mouse.x=-9999;mouse.y=-9999;});
-  function start(){size();requestAnimationFrame(step);}
-  if(document.readyState==='complete') start(); else window.addEventListener('load',start);
-})();
-</script>
 <div class="sheet">
 <header class="top gutter"><div class="wide">
   <nav aria-label="Main"><a class="btn ghost" href="#step-2">Book my free call</a></nav>
@@ -436,11 +445,12 @@ calBoot(document.currentScript.previousElementSibling);
   <p class="eyebrow">Results</p>
   <h2 id="proof-heading">What changed for Carles&rsquo;s agency</h2>
   <div class="ba">
-    <div class="ba-col"><p class="ba-label">Before</p><p class="ba-big">About 2 reels a day</p><p>plus one long video a week, all cut by paid editors.</p></div>
-    <div class="ba-col after"><p class="ba-label">After</p><p class="ba-big">25 reels a day</p><p>About 100 reels in 4 days, with the same team, on the $100 Claude plan.</p></div>
+    <div class="ba-col"><p class="ba-label">Before</p><p class="ba-big">Six editors hired</p><p>In two months, for one client&rsquo;s short videos. Interviewing them and reviewing their edits took Carles &ldquo;a lot of time.&rdquo;</p></div>
+    <div class="ba-col after"><p class="ba-label">About nine weeks later</p><p class="ba-big">One final check</p><p>Carles is out of editing short videos. His creative director runs them with AI, and some clients got 2 to 3 times the clips.</p></div>
   </div>
   <figure class="real-photo"><img src="assets/carles-a-on-a-coaching-call-2-1280.webp" srcset="assets/carles-a-on-a-coaching-call-2-720.webp 720w, assets/carles-a-on-a-coaching-call-2-1280.webp 1280w" sizes="(max-width: 762px) calc(100vw - 68px), 702px" alt="Carles A. on a coaching call" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Carles A., on one of our coaching calls.</figcaption></figure>
-  <blockquote class="ba-quote">&ldquo;It&rsquo;s a no-brainer. Like when you told me the investment, I was like, &lsquo;Sure.&rsquo;&rdquo;<cite>Carles A., agency owner and coaching client</cite></blockquote>
+  <blockquote class="ba-quote"><span>Would you ever go back to the old way of editing?</span><b>&ldquo;No. Not at all.&rdquo;</b><cite>Carles A., agency owner and coaching client</cite></blockquote>
+  <p class="ba-src">Numbers are Carles&rsquo;s own estimates from our calls, September to December 2026. <a href="https://www.youtube.com/watch?v=75pY9e9RKfo">Watch the video with Carles</a></p>
   <div class="calc-link"><p>What is editing costing your business?</p><a href="/calculator/" data-goatcounter-click="calculator-link-results">Run your numbers in the calculator &rarr;</a></div>
 </div></section>
 
