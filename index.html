@@ -323,10 +323,9 @@ body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 .sheet .vsl.glass{border:0;padding:0;box-shadow:0 8px 28px rgba(30,40,60,.12);border-radius:12px}
 @media (max-width:640px){.sheet{margin:10px 8px 16px;border-radius:18px}}
 
-/* Narrower sheet + pixel swarm background (Andy, Oct 30). */
+/* Narrower sheet (Andy, Oct 30). */
 body{background:linear-gradient(90deg,#f5fbff 0%,#edf8ff 100%);background-attachment:fixed}
 .sheet{max-width:1040px;margin:30px auto 32px;position:relative;z-index:1}
-#swarm{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block}
 .review-bar{position:relative;z-index:2}
 @media (max-width:1088px){.sheet{margin:26px 16px 24px}}
 @media (max-width:640px){.sheet{margin:22px 8px 16px}}
@@ -358,21 +357,20 @@ footer .calc-foot{margin-left:auto;color:var(--pg-ink-2);font-weight:500;text-de
 :root{color-scheme:dark;--pg-canvas:#05070B;--pg-ink:#F2F6FB;--pg-ink-2:#B4C0D0;--pg-accent:#7FB2EE;--pg-rose:#E7A9C3;--pg-berry:#E7A9C3;--pg-screen:#101a2b;--pg-snow:#F2F6FB;
   --pg-glass-top:rgba(255,255,255,.1);--pg-glass-bottom:rgba(20,28,42,.3);--pg-glass-edge:rgba(220,232,248,.16);--pg-chip:rgba(255,255,255,.06);--pg-shadow:0 30px 80px rgba(0,0,0,.42);--pg-radius:28px;
   --f-sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif}
-html{background:#05070B}
+html{background:#080B12}
 body{background:none;color:var(--pg-ink-2)}
-/* the light sits on its own fixed layer: iPhones don't hold a fixed background still */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(820px 640px at 74% 6%,rgba(47,95,168,.62),transparent 72%),radial-gradient(720px 600px at 100% 84%,rgba(183,107,137,.34),transparent 72%),radial-gradient(720px 560px at 4% 88%,rgba(90,140,210,.22),transparent 72%),#05070B}
+/* one light behind the headline; it scrolls away (Andy, Dec 31: less distracting) */
+body{position:relative}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:1000px;z-index:-1;pointer-events:none;background:radial-gradient(900px 620px at 50% -12%,rgba(47,95,168,.5),transparent 76%)}
 h1,h2,h3{color:var(--pg-ink);letter-spacing:-.035em}
 h1 .hl{background:linear-gradient(90deg,#E7A9C3,#fff 50%,#E7A9C3);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
 .eyebrow,.step span{color:#A9D2FF}
 .sheet{background:none;border:0;box-shadow:none}
-/* keep the drifting pixels beside the words, not behind them */
-#swarm{-webkit-mask:linear-gradient(90deg,#000 6%,transparent 20%,transparent 80%,#000 94%);mask:linear-gradient(90deg,#000 6%,transparent 20%,transparent 80%,#000 94%)}
-@media (max-width:760px){#swarm{display:none}}
-.sheet .glass,.calc-link{position:relative;border:0;border-radius:28px;background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 42%,rgba(20,28,42,.3));-webkit-backdrop-filter:blur(26px) saturate(1.35);backdrop-filter:blur(26px) saturate(1.35);box-shadow:0 30px 80px rgba(0,0,0,.42)}
-.sheet .glass::before,.calc-link::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(135deg,rgba(242,248,255,.85),rgba(169,210,255,.16) 32%,rgba(255,255,255,.07) 62%,rgba(231,169,195,.5));
+.sheet .glass,.calc-link{position:relative;border:0;border-radius:28px;background:rgba(220,232,248,.04)}
+.sheet .glass::before,.calc-link::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(135deg,rgba(220,232,248,.35),rgba(220,232,248,.12) 40%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.sheet .vsl.glass{padding:10px;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.sheet .vsl.glass{padding:0;background:none;border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.sheet .vsl .player{border-radius:28px}
 .strip .glass{border-radius:20px}
 .calc-link{padding:1.2rem 1.5rem}
 .btn{background:#A9D2FF;color:#05070B;border-radius:12px}
@@ -395,7 +393,6 @@ details,.faq details:last-child{border-color:rgba(220,232,248,.18)}
 /* Calendly draws its own white calendar */
 .calendly-inline-widget{background:#fff;color-scheme:light}
 .calendly-inline-widget::before{border-color:rgba(68,109,156,.2);border-top-color:#446d9c}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sheet .glass,.calc-link{background:#101a2b}}
 @media (forced-colors:active){h1 .hl{background:none;color:CanvasText}}
 </style>
 
@@ -404,37 +401,6 @@ details,.faq details:last-child{border-color:rgba(220,232,248,.18)}
 <a class="skip" href="#main">Skip to content</a>
 
 
-<canvas id="swarm" aria-hidden="true"></canvas>
-<script>
-/* Pixel swarm: small square pixels drift on the back layer and scatter away from the cursor, then settle back. */
-(function(){
-  var cv=document.getElementById('swarm'); if(!cv||!cv.getContext) return;
-  var ctx=cv.getContext('2d'), dpr=1, W=0,H=0, P=[];
-  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var mouse={x:-9999,y:-9999};
-  var cols=['#7FB2EE','#A9D2FF','#F2F8FF','#E7A9C3'];
-  function size(){W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.round(Math.min(260,W*H/7000)); P=[];
-    for(var i=0;i<n;i++){var x=Math.random()*W,y=Math.random()*H;P.push({x:x,y:y,hx:x,hy:y,vx:0,vy:0,s:2+Math.random()*2.5,c:cols[i%cols.length],a:.18+Math.random()*.32,ph:Math.random()*6.28});}P.sort(function(a,b){return a.c<b.c?-1:a.c>b.c?1:0;});}
-  function step(t){
-    ctx.clearRect(0,0,W,H);
-    for(var i=0;i<P.length;i++){var p=P[i];
-      var tx=p.hx+Math.cos(t/2400+p.ph)*14, ty=p.hy+Math.sin(t/3100+p.ph)*14;
-      var dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy, R=140;
-      if(d2<R*R){var d=Math.sqrt(d2)||1, f=(R-d)/R*2.2; p.vx+=dx/d*f; p.vy+=dy/d*f;}
-      p.vx+=(tx-p.x)*.012; p.vy+=(ty-p.y)*.012; p.vx*=.9; p.vy*=.9; p.x+=p.vx; p.y+=p.vy;
-      ctx.globalAlpha=p.a; if(ctx.fillStyle!==p.c) ctx.fillStyle=p.c; ctx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s);}
-    ctx.globalAlpha=1;
-    if(!still) requestAnimationFrame(step);
-  }
-  window.addEventListener('resize',size);
-  window.addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY;},{passive:true});
-  window.addEventListener('pointerleave',function(){mouse.x=-9999;mouse.y=-9999;});
-  document.addEventListener('mouseleave',function(){mouse.x=-9999;mouse.y=-9999;});
-  function start(){size();requestAnimationFrame(step);}
-  if(document.readyState==='complete') start(); else window.addEventListener('load',start);
-})();
-</script>
 <div class="sheet">
 <header class="top gutter"><div class="wide">
   <nav aria-label="Main"><a class="btn ghost" href="#step-2">Book my free call</a></nav>

@@ -76,12 +76,13 @@ details .more{display:grid;gap:22px;margin-top:20px}
 }
 /* Frosted Depth (Andy, Dec 31): same look as the home page and the videos. This block goes last so it wins. */
 :root{color-scheme:dark;--canvas:#05070B;--ink:#F2F6FB;--ink-2:#B4C0D0;--accent:#7FB2EE;--loss:#FFB4A6;--loss-soft:rgba(255,180,166,.1);--line:rgba(220,232,248,.16);--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
-html{background:#05070B}
+html{background:#080B12}
 body{background:none}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(820px 640px at 74% 6%,rgba(47,95,168,.62),transparent 72%),radial-gradient(720px 600px at 100% 84%,rgba(183,107,137,.34),transparent 72%),radial-gradient(720px 560px at 4% 88%,rgba(90,140,210,.22),transparent 72%),#05070B}
-.glass{position:relative;border:0;border-radius:28px;background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 42%,rgba(20,28,42,.3));box-shadow:0 30px 80px rgba(0,0,0,.42)}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(135deg,rgba(242,248,255,.85),rgba(169,210,255,.16) 32%,rgba(255,255,255,.07) 62%,rgba(231,169,195,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-h1{font-weight:600;letter-spacing:-.035em}.big{font-weight:600}.pair b,.per b,.field output{font-weight:700}
+body{position:relative}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:1000px;z-index:-1;pointer-events:none;background:radial-gradient(900px 620px at 50% -12%,rgba(47,95,168,.5),transparent 76%)}
+.glass{position:relative;border:0;border-radius:28px;background:rgba(220,232,248,.04)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(135deg,rgba(220,232,248,.35),rgba(220,232,248,.12) 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+h1{font-weight:600;letter-spacing:-.035em}.big{font-weight:600}.pair div{background:rgba(220,232,248,.05)}.pair b,.per b,.field output{font-weight:700}
 summary{color:#A9D2FF}
 input[type=range]{background:linear-gradient(var(--accent),var(--accent)) 0/var(--p,50%) 100% no-repeat,rgba(220,232,248,.15)}
 input[type=range]::-webkit-slider-thumb{background:#F2F8FF;border:0;box-shadow:0 0 0 5px rgba(127,178,238,.22),0 2px 8px rgba(0,0,0,.5)}
