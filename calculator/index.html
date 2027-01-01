@@ -145,7 +145,7 @@ input[type=range]::-moz-range-thumb{background:#F2F8FF;border:0;box-shadow:0 0 0
       </div>
       <div class="pair">
         <div><b id="hoursLost">5 hrs</b><span>of your week lost</span></div>
-        <div><b id="payback">2.9 mo</b><span>to pay back a $3,000 build</span></div>
+        <div><b id="payback">3.9 mo</b><span>to pay back a $4,000 build</span></div>
       </div>
     </div>
   </section>
@@ -177,7 +177,7 @@ input[type=range]::-moz-range-thumb{background:#F2F8FF;border:0;box-shadow:0 0 0
     $('year').textContent=money(lost*12);
     var h=Math.round(v.hours*v.save/100*10)/10;
     $('hoursLost').textContent=(h%1===0?h.toFixed(0):h.toFixed(1))+' hrs';
-    var m=lost>0?3000/lost:Infinity;
+    var m=lost>0?4000/lost:Infinity;
     $('payback').textContent=!isFinite(m)?'—':(m<1?'<1 mo':m.toFixed(1)+' mo');
   }
   ids.forEach(function(id){$(id).addEventListener('input',calc);});
