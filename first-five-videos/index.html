@@ -114,18 +114,22 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   @supports (font:-apple-system-body){.wrap{zoom:.92}}
   .msg{padding:7pt 10pt;border-radius:8pt;background:#eaf0f6;font-size:9.75pt}
 }
-/* Look (Andy, Dec 31): same as the home page. Colours: Mindful Palettes no. 254 by Alex Cristache. This block goes last so it wins. */
+/* Look: same glass as the home page. This block goes last so it wins. */
 @media screen{
-:root{--canvas:#F6F4F5;--ink:#051040;--ink-2:#2D365F;--accent:#051040;--win-soft:#fff;--line:rgba(5,16,64,.16);--rule:rgba(5,16,64,.3);--sans:"Geist",system-ui,sans-serif}
-html{background:#F6F4F5}body{background:none}
-.glass{border:0;border-radius:24px;background:#fff;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-main>.glass:first-of-type{background:#A8B1D7}.two>.glass:first-child{background:#ECBCB2}.two>.glass:last-child{background:#EAAA62}main>.glass:last-of-type{background:#A8B1D7}
-h1{font-weight:600;letter-spacing:-.035em}h2{font-weight:600}.hint{color:#1F2953}
-textarea{background:#fff;border-color:rgba(5,16,64,.45)}textarea::placeholder{color:#515A80;opacity:1}
-textarea:focus{outline-color:#922724;border-color:#922724}
-textarea.q:hover{background:#F6F4F5}
-.num{background:#922724;color:#F6F4F5}.pick label span{background:#fff;border-color:rgba(5,16,64,.5)}.pick input:checked+span{background:#922724;border-color:#922724;color:#F6F4F5}
-button{background:#051040;color:#F6F4F5;border-radius:12px}button.alt{background:#fff;color:#051040}
+:root{--frost:64px;--tint:.88;--canvas:#2340D0;--ink:#F4F7FE;--ink-2:rgba(244,247,254,.92);--line:rgba(244,247,254,.24);--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--accent:#F7CFDC;--win-soft:rgba(255,255,255,.94);--rule:rgba(244,247,254,.4)}@media(max-width:860px){:root{--frost:40px}}
+html{background:#2340D0}body{background:none;position:relative;isolation:isolate;font-family:var(--sans);color:rgba(244,247,254,.88)}
+body::before{content:"";position:absolute;inset:0;z-index:-2;background:#2340D0 url(/assets/glass-rib.webp) center -1100px/max(100%,1100px) auto no-repeat}
+body::after{content:"";position:absolute;inset:0 0 auto;height:clamp(440px,46vw,620px);z-index:-1;pointer-events:none;background:#EEF3FE url(/assets/glass-lite.webp) top center/cover no-repeat;-webkit-mask:linear-gradient(#000 46%,transparent);mask:linear-gradient(#000 46%,transparent)}
+@media(max-width:860px){body::after{background-image:url(/assets/glass-lite-m.webp);height:470px;background-size:100% 700px}}
+h1{color:#2340D0;font-weight:500;letter-spacing:-.045em;line-height:1}.lede{color:#2A3462}
+h1{font-size:clamp(2.5rem,6.4vw,4.4rem)}h2{font-weight:500;font-size:1.45rem;letter-spacing:-.03em}header{padding-bottom:clamp(16px,3vw,36px)}.hint{color:var(--ink-2)}
+.glass{border-radius:28px;border:0;background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.05) 38%,rgba(255,255,255,.09)),rgba(28,46,170,var(--tint,.81));box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 0 60px rgba(255,255,255,.07),0 40px 90px -30px rgba(5,12,76,.85);-webkit-backdrop-filter:blur(var(--frost)) saturate(1.25);backdrop-filter:blur(var(--frost)) saturate(1.25)}
+textarea{background:rgba(255,255,255,.95);border-color:transparent;color:#0C1440}textarea::placeholder{color:#505A80;opacity:1}
+textarea:focus{outline-color:#F7CFDC;border-color:#F7CFDC}
+textarea.q{color:#F4F7FE;font-weight:600;border-bottom-color:rgba(244,247,254,.5)}textarea.q:hover{background:rgba(255,255,255,.12)}textarea.q:focus{background:#fff;color:#0C1440}
+.num{background:#F7CFDC;color:#0C1440}.pick label span{background:rgba(255,255,255,.14);border-color:rgba(244,247,254,.55);color:#F4F7FE}.pick input:checked+span{background:#F7CFDC;border-color:#F7CFDC;color:#0C1440}
+.msg{color:#0C1440}button{background:#F7CFDC;color:#0C1440;border-radius:99px;font-weight:600}button.alt{background:rgba(255,255,255,.16);color:#F4F7FE;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+button:focus-visible,.pick input:focus-visible+span{outline-color:#fff}
 }
 </style>
 </head>
