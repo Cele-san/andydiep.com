@@ -14,10 +14,10 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Free AI editing strategy meeting with Andy Diep">
   <meta name="twitter:description" content="Bring me the part of AI editing that's slowing you down. In a free 45-minute strategy meeting, we'll find the bottleneck and work out the next step worth trying.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23DCE5EB'/%3E%3Cpath d='M16 6 C17.4 11.6 24 14.4 24 14.4 C24 14.4 18.4 17.2 16 24 C13.6 17.2 8 14.4 8 14.4 C8 14.4 14.6 11.6 16 6 Z' fill='%2383465F'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23DCE5EB'/%3E%3Cpath d='M16 6 C17.4 11.6 24 14.4 24 14.4 C24 14.4 18.4 17.2 16 24 C13.6 17.2 8 14.4 8 14.4 C8 14.4 14.6 11.6 16 6 Z' fill='%23A9D2FF'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
   <style>
     /* ===== PIXEL GLASS TOKENS =====
        From the Pixel Glass design system (1080p video sizes, scaled for the web).
@@ -342,11 +342,11 @@
     }
 
     .marked.yes li::before {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23E9A9C2' fill-opacity='.45'/%3E%3Cpath d='M7 12.4l3.4 3.4L17.2 8.6' fill='none' stroke='%23446D9C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%237FB2EE' fill-opacity='.45'/%3E%3Cpath d='M7 12.4l3.4 3.4L17.2 8.6' fill='none' stroke='%23A9D2FF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
 
     .marked.no li::before {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233D4B60' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.6'/%3E%3Cpath d='M6.6 6.6l10.8 10.8'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B4C0D0' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.6'/%3E%3Cpath d='M6.6 6.6l10.8 10.8'/%3E%3C/svg%3E");
     }
 
     /* ===== SESSION: three glass nodes joined by connectors ===== */
@@ -653,7 +653,16 @@
       .motion .connector .dash { clip-path: none; transition: none; }
       * { transition-duration: 0.01ms !important; }
     }
-  </style>
+  /* Frosted Depth (Andy, Dec 31): same look as the home page and the videos. This block goes last so it wins. */
+:root{color-scheme:dark;--pg-canvas:#05070B;--pg-wash-blue:rgba(47,95,168,.6);--pg-wash-pink:rgba(183,107,137,.36);--pg-ink:#F2F6FB;--pg-ink-2:#B4C0D0;--pg-accent:#7FB2EE;--pg-rose:#E7A9C3;--pg-berry:#A9D2FF;--pg-pink-fill:#7FB2EE;
+--pg-glass-top:rgba(255,255,255,.1);--pg-glass-bottom:rgba(20,28,42,.3);--pg-glass-edge:rgba(220,232,248,.28);--pg-chip:rgba(20,28,42,.6);--pg-rail:rgba(220,232,248,.25);--pg-shadow:0 30px 80px rgba(0,0,0,.42);--pg-radius:28px;
+--font-serif:"Geist",system-ui,sans-serif;--font-sans:"Geist",system-ui,sans-serif;--font-mono:"Geist Mono",ui-monospace,monospace}
+.site-header{background:linear-gradient(180deg,rgba(5,7,11,.82),rgba(5,7,11,.5))}
+.btn-outline:hover{background:rgba(169,210,255,.14)}
+.btn-primary,.btn-primary:hover{color:#05070B}.btn-primary{border-radius:12px}.btn-outline{border-radius:12px}
+h1,h2,.hero-headline,.closing-card h2,.closing-card .turn{font-style:normal;letter-spacing:-.035em}
+body *{font-style:normal}
+</style>
 </head>
 <body>
 

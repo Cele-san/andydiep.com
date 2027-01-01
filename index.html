@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://calendly.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"></noscript>
 <style>
 /* Pixel Glass, adapted from 1080p frames to a web page. Frosted canvas with two washes,
    glass holds the content, the pixel field holds the mood (hero foot and page foot only).
@@ -352,6 +352,51 @@ body{background:linear-gradient(90deg,#f5fbff 0%,#edf8ff 100%);background-attach
 .calc-link p{margin:0;color:var(--pg-ink);font-weight:600}
 .calc-link a{color:var(--pg-berry);font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;white-space:normal;min-width:0;overflow-wrap:anywhere}
 footer .calc-foot{margin-left:auto;color:var(--pg-ink-2);font-weight:500;text-decoration:none}
+
+/* Frosted Depth (Andy, Dec 31): the same look as the videos. Colours from OperatorOS
+   _shared/motion/style-packs/frosted-depth/tokens.css, glass from calculator/video/. This block goes last so it wins. */
+:root{color-scheme:dark;--pg-canvas:#05070B;--pg-ink:#F2F6FB;--pg-ink-2:#B4C0D0;--pg-accent:#7FB2EE;--pg-rose:#E7A9C3;--pg-berry:#E7A9C3;--pg-screen:#101a2b;--pg-snow:#F2F6FB;
+  --pg-glass-top:rgba(255,255,255,.1);--pg-glass-bottom:rgba(20,28,42,.3);--pg-glass-edge:rgba(220,232,248,.16);--pg-chip:rgba(255,255,255,.06);--pg-shadow:0 30px 80px rgba(0,0,0,.42);--pg-radius:28px;
+  --f-sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif}
+html{background:#05070B}
+body{background:none;color:var(--pg-ink-2)}
+/* the light sits on its own fixed layer: iPhones don't hold a fixed background still */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(820px 640px at 74% 6%,rgba(47,95,168,.62),transparent 72%),radial-gradient(720px 600px at 100% 84%,rgba(183,107,137,.34),transparent 72%),radial-gradient(720px 560px at 4% 88%,rgba(90,140,210,.22),transparent 72%),#05070B}
+h1,h2,h3{color:var(--pg-ink);letter-spacing:-.035em}
+h1 .hl{background:linear-gradient(90deg,#E7A9C3,#fff 50%,#E7A9C3);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.eyebrow,.step span{color:#A9D2FF}
+.sheet{background:none;border:0;box-shadow:none}
+/* keep the drifting pixels beside the words, not behind them */
+#swarm{-webkit-mask:linear-gradient(90deg,#000 6%,transparent 20%,transparent 80%,#000 94%);mask:linear-gradient(90deg,#000 6%,transparent 20%,transparent 80%,#000 94%)}
+@media (max-width:760px){#swarm{display:none}}
+.sheet .glass,.calc-link{position:relative;border:0;border-radius:28px;background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 42%,rgba(20,28,42,.3));-webkit-backdrop-filter:blur(26px) saturate(1.35);backdrop-filter:blur(26px) saturate(1.35);box-shadow:0 30px 80px rgba(0,0,0,.42)}
+.sheet .glass::before,.calc-link::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(135deg,rgba(242,248,255,.85),rgba(169,210,255,.16) 32%,rgba(255,255,255,.07) 62%,rgba(231,169,195,.5));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.sheet .vsl.glass{padding:10px;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.strip .glass{border-radius:20px}
+.calc-link{padding:1.2rem 1.5rem}
+.btn{background:#A9D2FF;color:#05070B;border-radius:12px}
+.btn:hover{background:#C3E0FF}
+.btn.ghost{background:rgba(20,28,42,.6);color:var(--pg-ink);border:1.5px solid rgba(220,232,248,.4)}
+.btn.ghost:hover{background:rgba(169,210,255,.14)}
+.skip{background:#A9D2FF;color:#05070B}
+a:focus-visible,summary:focus-visible{outline:3px solid #A9D2FF;outline-offset:3px;border-radius:8px}
+details,.faq details:last-child{border-color:rgba(220,232,248,.18)}
+.ba-col{border-top-color:#7FB2EE}.ba-label{color:#A9D2FF}.ba-col.after{border-top-color:#E7A9C3}
+.ba-big{font-size:clamp(1.6rem,3vw,2rem);letter-spacing:-.03em}
+.ba-quote{font-size:1.35rem}.ba-quote span{display:block;color:var(--pg-ink-2);font-size:1.05rem}.ba-quote b{font-weight:600}
+.ba-src a{color:#A9D2FF;text-underline-offset:3px}
+.ba-src{font-size:.9rem}
+.real-photo img{border:1px solid rgba(255,255,255,.22);border-radius:22px}
+.real-photo figcaption{color:var(--pg-ink-2)}
+.andy-photo{box-shadow:0 0 0 1.4px rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.5)}
+.ticks li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2305070B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat,#7FB2EE;box-shadow:0 0 14px rgba(127,178,238,.4)}
+.ticks.no li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8h7' stroke='%23F2F6FB' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/80% no-repeat,#46546a;box-shadow:none}
+/* Calendly draws its own white calendar */
+.calendly-inline-widget{background:#fff;color-scheme:light}
+.calendly-inline-widget::before{border-color:rgba(68,109,156,.2);border-top-color:#446d9c}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sheet .glass,.calc-link{background:#101a2b}}
+@media (forced-colors:active){h1 .hl{background:none;color:CanvasText}}
 </style>
 
 </head>
@@ -367,7 +412,7 @@ footer .calc-foot{margin-left:auto;color:var(--pg-ink-2);font-weight:500;text-de
   var ctx=cv.getContext('2d'), dpr=1, W=0,H=0, P=[];
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mouse={x:-9999,y:-9999};
-  var cols=['#a855f7','#7c6cf2','#3b82f6','#60a5fa'];
+  var cols=['#7FB2EE','#A9D2FF','#F2F8FF','#E7A9C3'];
   function size(){W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
     var n=Math.round(Math.min(260,W*H/7000)); P=[];
     for(var i=0;i<n;i++){var x=Math.random()*W,y=Math.random()*H;P.push({x:x,y:y,hx:x,hy:y,vx:0,vy:0,s:2+Math.random()*2.5,c:cols[i%cols.length],a:.18+Math.random()*.32,ph:Math.random()*6.28});}P.sort(function(a,b){return a.c<b.c?-1:a.c>b.c?1:0;});}
@@ -436,11 +481,12 @@ calBoot(document.currentScript.previousElementSibling);
   <p class="eyebrow">Results</p>
   <h2 id="proof-heading">What changed for Carles&rsquo;s agency</h2>
   <div class="ba">
-    <div class="ba-col"><p class="ba-label">Before</p><p class="ba-big">About 2 reels a day</p><p>plus one long video a week, all cut by paid editors.</p></div>
-    <div class="ba-col after"><p class="ba-label">After</p><p class="ba-big">25 reels a day</p><p>About 100 reels in 4 days, with the same team, on the $100 Claude plan.</p></div>
+    <div class="ba-col"><p class="ba-label">Before</p><p class="ba-big">Six editors hired</p><p>In two months, for one client&rsquo;s short videos. Interviewing them and reviewing their edits took Carles &ldquo;a lot of time.&rdquo;</p></div>
+    <div class="ba-col after"><p class="ba-label">About nine weeks later</p><p class="ba-big">One final check</p><p>Carles is out of editing short videos. His creative director runs them with AI, and some clients got 2 to 3 times the clips.</p></div>
   </div>
   <figure class="real-photo"><img src="assets/carles-a-on-a-coaching-call-2-1280.webp" srcset="assets/carles-a-on-a-coaching-call-2-720.webp 720w, assets/carles-a-on-a-coaching-call-2-1280.webp 1280w" sizes="(max-width: 762px) calc(100vw - 68px), 702px" alt="Carles A. on a coaching call" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Carles A., on one of our coaching calls.</figcaption></figure>
-  <blockquote class="ba-quote">&ldquo;It&rsquo;s a no-brainer. Like when you told me the investment, I was like, &lsquo;Sure.&rsquo;&rdquo;<cite>Carles A., agency owner and coaching client</cite></blockquote>
+  <blockquote class="ba-quote"><span>Would you ever go back to the old way of editing?</span><b>&ldquo;No. Not at all.&rdquo;</b><cite>Carles A., agency owner and coaching client</cite></blockquote>
+  <p class="ba-src">Numbers are Carles&rsquo;s own estimates from our calls, September to December 2026. <a href="https://www.youtube.com/watch?v=75pY9e9RKfo">Watch the video with Carles</a></p>
   <div class="calc-link"><p>What is editing costing your business?</p><a href="/calculator/" data-goatcounter-click="calculator-link-results">Run your numbers in the calculator &rarr;</a></div>
 </div></section>
 
