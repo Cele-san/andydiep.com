@@ -352,44 +352,43 @@ body{background:linear-gradient(90deg,#f5fbff 0%,#edf8ff 100%);background-attach
 .calc-link a{color:var(--pg-berry);font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;white-space:normal;min-width:0;overflow-wrap:anywhere}
 footer .calc-foot{margin-left:auto;color:var(--pg-ink-2);font-weight:500;text-decoration:none}
 
-/* Frosted Depth (Andy, Dec 31): the same look as the videos. Colours from OperatorOS
+/* Frosted Depth (Andy, Dec 31), colours from Mindful Palettes no. 254 by Alex Cristache: the same look as the videos. Colours from OperatorOS
    _shared/motion/style-packs/frosted-depth/tokens.css, glass from calculator/video/. This block goes last so it wins. */
-:root{color-scheme:dark;--pg-canvas:#05070B;--pg-ink:#F2F6FB;--pg-ink-2:#B4C0D0;--pg-accent:#7FB2EE;--pg-rose:#E7A9C3;--pg-berry:#E7A9C3;--pg-screen:#101a2b;--pg-snow:#F2F6FB;
-  --pg-glass-top:rgba(255,255,255,.1);--pg-glass-bottom:rgba(20,28,42,.3);--pg-glass-edge:rgba(220,232,248,.16);--pg-chip:rgba(255,255,255,.06);--pg-shadow:0 30px 80px rgba(0,0,0,.42);--pg-radius:28px;
+:root{color-scheme:dark;--pg-canvas:#051040;--pg-ink:#F6F4F5;--pg-ink-2:#C6C9DB;--pg-accent:#A8B1D7;--pg-rose:#ECBCB2;--pg-berry:#ECBCB2;--pg-screen:#051040;--pg-snow:#F6F4F5;
+  --pg-glass-top:rgba(255,255,255,.1);--pg-glass-bottom:rgba(5,16,64,.3);--pg-glass-edge:rgba(200,207,234,.16);--pg-chip:rgba(255,255,255,.06);--pg-shadow:0 30px 80px rgba(0,0,0,.42);--pg-radius:28px;
   --f-sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif}
-html{background:#080B12}
+html{background:#051040}
 body{background:none;color:var(--pg-ink-2)}
 /* one light behind the headline; it scrolls away (Andy, Dec 31: less distracting) */
-body{position:relative}
-body::before{content:"";position:absolute;top:0;left:0;right:0;height:1000px;z-index:-1;pointer-events:none;background:radial-gradient(900px 620px at 50% -12%,rgba(47,95,168,.5),transparent 76%)}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:1000px;z-index:-1;pointer-events:none;background:radial-gradient(900px 620px at 50% -12%,rgba(168,177,215,.26),transparent 76%)}
 h1,h2,h3{color:var(--pg-ink);letter-spacing:-.035em}
-h1 .hl{background:linear-gradient(90deg,#E7A9C3,#fff 50%,#E7A9C3);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
-.eyebrow,.step span{color:#A9D2FF}
+h1 .hl{background:linear-gradient(90deg,#ECBCB2,#fff 50%,#ECBCB2);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.eyebrow,.step span{color:#A8B1D7}
 .sheet{background:none;border:0;box-shadow:none}
-.sheet .glass,.calc-link{position:relative;border:0;border-radius:28px;background:rgba(220,232,248,.04)}
-.sheet .glass::before,.calc-link::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(135deg,rgba(220,232,248,.35),rgba(220,232,248,.12) 40%);
+.sheet .glass,.calc-link{position:relative;border:0;border-radius:28px;background:rgba(168,177,215,.08)}
+.sheet .glass::before,.calc-link::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(135deg,rgba(200,207,234,.35),rgba(200,207,234,.12) 40%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .sheet .vsl.glass{padding:0;background:none;border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .sheet .vsl .player{border-radius:28px}
 .strip .glass{border-radius:20px}
 .calc-link{padding:1.2rem 1.5rem}
-.btn{background:#A9D2FF;color:#05070B;border-radius:12px}
-.btn:hover{background:#C3E0FF}
-.btn.ghost{background:rgba(20,28,42,.6);color:var(--pg-ink);border:1.5px solid rgba(220,232,248,.4)}
-.btn.ghost:hover{background:rgba(169,210,255,.14)}
-.skip{background:#A9D2FF;color:#05070B}
-a:focus-visible,summary:focus-visible{outline:3px solid #A9D2FF;outline-offset:3px;border-radius:8px}
-details,.faq details:last-child{border-color:rgba(220,232,248,.18)}
-.ba-col{border-top-color:#7FB2EE}.ba-label{color:#A9D2FF}.ba-col.after{border-top-color:#E7A9C3}
+.btn{background:#A8B1D7;color:#051040;border-radius:12px}
+.btn:hover{background:#C3CAE6}
+.btn.ghost{background:rgba(5,16,64,.6);color:var(--pg-ink);border:1.5px solid rgba(200,207,234,.4)}
+.btn.ghost:hover{background:rgba(168,177,215,.14)}
+.skip{background:#A8B1D7;color:#051040}
+a:focus-visible,summary:focus-visible{outline:3px solid #A8B1D7;outline-offset:3px;border-radius:8px}
+details,.faq details:last-child{border-color:rgba(200,207,234,.18)}
+.ba-col{border-top-color:#A8B1D7}.ba-label{color:#A8B1D7}.ba-col.after{border-top-color:#ECBCB2}
 .ba-big{font-size:clamp(1.6rem,3vw,2rem);letter-spacing:-.03em}
 .ba-quote{font-size:1.35rem}.ba-quote span{display:block;color:var(--pg-ink-2);font-size:1.05rem}.ba-quote b{font-weight:600}
-.ba-src a{color:#A9D2FF;text-underline-offset:3px}
+.ba-src a{color:#A8B1D7;text-underline-offset:3px}
 .ba-src{font-size:.9rem}
 .real-photo img{border:1px solid rgba(255,255,255,.22);border-radius:22px}
 .real-photo figcaption{color:var(--pg-ink-2)}
 .andy-photo{box-shadow:0 0 0 1.4px rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.5)}
-.ticks li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%2305070B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat,#7FB2EE;box-shadow:0 0 14px rgba(127,178,238,.4)}
-.ticks.no li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8h7' stroke='%23F2F6FB' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/80% no-repeat,#46546a;box-shadow:none}
+.ticks li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23051040' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat,#A8B1D7;box-shadow:0 0 14px rgba(168,177,215,.4)}
+.ticks.no li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8h7' stroke='%23F6F4F5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/80% no-repeat,#5A6492;box-shadow:none}
 /* Calendly draws its own white calendar */
 .calendly-inline-widget{background:#fff;color-scheme:light}
 .calendly-inline-widget::before{border-color:rgba(68,109,156,.2);border-top-color:#446d9c}

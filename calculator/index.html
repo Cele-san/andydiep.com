@@ -74,20 +74,19 @@ details .more{display:grid;gap:22px;margin-top:20px}
   .calc{grid-template-columns:minmax(0,1fr)}
   .result{order:-1;border-left:0;border-bottom:1px solid var(--line)}
 }
-/* Frosted Depth (Andy, Dec 31): same look as the home page and the videos. This block goes last so it wins. */
-:root{color-scheme:dark;--canvas:#05070B;--ink:#F2F6FB;--ink-2:#B4C0D0;--accent:#7FB2EE;--loss:#FFB4A6;--loss-soft:rgba(255,180,166,.1);--line:rgba(220,232,248,.16);--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
-html{background:#080B12}
+/* Frosted Depth (Andy, Dec 31), colours from Mindful Palettes no. 254 by Alex Cristache: same look as the home page and the videos. This block goes last so it wins. */
+:root{color-scheme:dark;--canvas:#051040;--ink:#F6F4F5;--ink-2:#C6C9DB;--accent:#A8B1D7;--loss:#EAAA62;--loss-soft:rgba(234,170,98,.12);--line:rgba(200,207,234,.16);--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+html{background:#051040}
 body{background:none}
-body{position:relative}
-body::before{content:"";position:absolute;top:0;left:0;right:0;height:1000px;z-index:-1;pointer-events:none;background:radial-gradient(900px 620px at 50% -12%,rgba(47,95,168,.5),transparent 76%)}
-.glass{position:relative;border:0;border-radius:28px;background:rgba(220,232,248,.04)}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(135deg,rgba(220,232,248,.35),rgba(220,232,248,.12) 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-h1{font-weight:600;letter-spacing:-.035em}.big{font-weight:600}.pair div{background:rgba(220,232,248,.05)}.pair b,.per b,.field output{font-weight:700}
-summary{color:#A9D2FF}
-input[type=range]{background:linear-gradient(var(--accent),var(--accent)) 0/var(--p,50%) 100% no-repeat,rgba(220,232,248,.15)}
-input[type=range]::-webkit-slider-thumb{background:#F2F8FF;border:0;box-shadow:0 0 0 5px rgba(127,178,238,.22),0 2px 8px rgba(0,0,0,.5)}
-input[type=range]::-moz-range-thumb{background:#F2F8FF;border:0;box-shadow:0 0 0 5px rgba(127,178,238,.22),0 2px 8px rgba(0,0,0,.5)}
-.mail .cta{background:#A9D2FF;color:#05070B;border-radius:12px}
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:1000px;z-index:-1;pointer-events:none;background:radial-gradient(900px 620px at 50% -12%,rgba(168,177,215,.26),transparent 76%)}
+.glass{position:relative;border:0;border-radius:28px;background:rgba(168,177,215,.08)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(135deg,rgba(200,207,234,.35),rgba(200,207,234,.12) 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+h1{font-weight:600;letter-spacing:-.035em}.big{font-weight:600}.pair div{background:rgba(168,177,215,.1)}.pair b,.per b,.field output{font-weight:700}
+summary{color:#A8B1D7}
+input[type=range]{background:linear-gradient(var(--accent),var(--accent)) 0/var(--p,50%) 100% no-repeat,rgba(200,207,234,.15)}
+input[type=range]::-webkit-slider-thumb{background:#F6F4F5;border:0;box-shadow:0 0 0 5px rgba(168,177,215,.22),0 2px 8px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{background:#F6F4F5;border:0;box-shadow:0 0 0 5px rgba(168,177,215,.22),0 2px 8px rgba(0,0,0,.5)}
+.mail .cta{background:#A8B1D7;color:#051040;border-radius:12px}
 </style>
 </head>
 <body>
