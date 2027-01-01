@@ -74,19 +74,16 @@ details .more{display:grid;gap:22px;margin-top:20px}
   .calc{grid-template-columns:minmax(0,1fr)}
   .result{order:-1;border-left:0;border-bottom:1px solid var(--line)}
 }
-/* Frosted Depth (Andy, Dec 31), colours from Mindful Palettes no. 254 by Alex Cristache: same look as the home page and the videos. This block goes last so it wins. */
-:root{color-scheme:dark;--canvas:#051040;--ink:#F6F4F5;--ink-2:#C6C9DB;--accent:#A8B1D7;--loss:#EAAA62;--loss-soft:rgba(234,170,98,.12);--line:rgba(200,207,234,.16);--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
-html{background:#051040}
-body{background:none}
-body::before{content:"";position:absolute;top:0;left:0;right:0;height:1000px;z-index:-1;pointer-events:none;background:radial-gradient(900px 620px at 50% -12%,rgba(168,177,215,.26),transparent 76%)}
-.glass{position:relative;border:0;border-radius:28px;background:rgba(168,177,215,.08)}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(135deg,rgba(200,207,234,.35),rgba(200,207,234,.12) 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-h1{font-weight:600;letter-spacing:-.035em}.big{font-weight:600}.pair div{background:rgba(168,177,215,.1)}.pair b,.per b,.field output{font-weight:700}
-summary{color:#A8B1D7}
-input[type=range]{background:linear-gradient(var(--accent),var(--accent)) 0/var(--p,50%) 100% no-repeat,rgba(200,207,234,.15)}
-input[type=range]::-webkit-slider-thumb{background:#F6F4F5;border:0;box-shadow:0 0 0 5px rgba(168,177,215,.22),0 2px 8px rgba(0,0,0,.5)}
-input[type=range]::-moz-range-thumb{background:#F6F4F5;border:0;box-shadow:0 0 0 5px rgba(168,177,215,.22),0 2px 8px rgba(0,0,0,.5)}
-.mail .cta{background:#A8B1D7;color:#051040;border-radius:12px}
+/* Look (Andy, Dec 31): same as the home page. Colours: Mindful Palettes no. 254 by Alex Cristache. This block goes last so it wins. */
+:root{--canvas:#F6F4F5;--ink:#051040;--ink-2:#2D365F;--accent:#922724;--loss:#922724;--loss-soft:rgba(255,255,255,.35);--line:rgba(5,16,64,.16);--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+html{background:#F6F4F5}body{background:none}
+.glass{border:0;border-radius:24px;background:#fff;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.calc{overflow:hidden}.result{background:#ECBCB2;border:0!important}.kicker{color:#051040}
+h1{font-weight:600;letter-spacing:-.035em}.big{font-weight:600}.pair b,.per b,.field output{font-weight:700}
+input[type=range]{background:linear-gradient(#051040,#051040) 0/var(--p,50%) 100% no-repeat,#D3D8EB}
+input[type=range]::-webkit-slider-thumb{background:#051040;border:0;box-shadow:0 0 0 5px rgba(168,177,215,.45)}
+input[type=range]::-moz-range-thumb{background:#051040;border:0;box-shadow:0 0 0 5px rgba(168,177,215,.45)}
+.mail{background:#A8B1D7}.mail .cta{background:#051040;color:#F6F4F5;border-radius:12px}
 </style>
 </head>
 <body>

@@ -352,47 +352,46 @@ body{background:linear-gradient(90deg,#f5fbff 0%,#edf8ff 100%);background-attach
 .calc-link a{color:var(--pg-berry);font-weight:600;text-decoration:none;border-bottom:1.5px solid currentColor;white-space:normal;min-width:0;overflow-wrap:anywhere}
 footer .calc-foot{margin-left:auto;color:var(--pg-ink-2);font-weight:500;text-decoration:none}
 
-/* Frosted Depth (Andy, Dec 31), colours from Mindful Palettes no. 254 by Alex Cristache: the same look as the videos. Colours from OperatorOS
-   _shared/motion/style-packs/frosted-depth/tokens.css, glass from calculator/video/. This block goes last so it wins. */
-:root{color-scheme:dark;--pg-canvas:#051040;--pg-ink:#F6F4F5;--pg-ink-2:#C6C9DB;--pg-accent:#A8B1D7;--pg-rose:#ECBCB2;--pg-berry:#ECBCB2;--pg-screen:#051040;--pg-snow:#F6F4F5;
-  --pg-glass-top:rgba(255,255,255,.1);--pg-glass-bottom:rgba(5,16,64,.3);--pg-glass-edge:rgba(200,207,234,.16);--pg-chip:rgba(255,255,255,.06);--pg-shadow:0 30px 80px rgba(0,0,0,.42);--pg-radius:28px;
-  --f-sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif}
-html{background:#051040}
-body{background:none;color:var(--pg-ink-2)}
-/* one light behind the headline; it scrolls away (Andy, Dec 31: less distracting) */
-body::before{content:"";position:absolute;top:0;left:0;right:0;height:1000px;z-index:-1;pointer-events:none;background:radial-gradient(900px 620px at 50% -12%,rgba(168,177,215,.26),transparent 76%)}
-h1,h2,h3{color:var(--pg-ink);letter-spacing:-.035em}
-h1 .hl{background:linear-gradient(90deg,#ECBCB2,#fff 50%,#ECBCB2);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
-.eyebrow,.step span{color:#A8B1D7}
-.sheet{background:none;border:0;box-shadow:none}
-.sheet .glass,.calc-link{position:relative;border:0;border-radius:28px;background:rgba(168,177,215,.08)}
-.sheet .glass::before,.calc-link::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(135deg,rgba(200,207,234,.35),rgba(200,207,234,.12) 40%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.sheet .vsl.glass{padding:0;background:none;border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.sheet .vsl .player{border-radius:28px}
-.strip .glass{border-radius:20px}
-.calc-link{padding:1.2rem 1.5rem}
-.btn{background:#A8B1D7;color:#051040;border-radius:12px}
-.btn:hover{background:#C3CAE6}
-.btn.ghost{background:rgba(5,16,64,.6);color:var(--pg-ink);border:1.5px solid rgba(200,207,234,.4)}
-.btn.ghost:hover{background:rgba(168,177,215,.14)}
-.skip{background:#A8B1D7;color:#051040}
-a:focus-visible,summary:focus-visible{outline:3px solid #A8B1D7;outline-offset:3px;border-radius:8px}
-details,.faq details:last-child{border-color:rgba(200,207,234,.18)}
-.ba-col{border-top-color:#A8B1D7}.ba-label{color:#A8B1D7}.ba-col.after{border-top-color:#ECBCB2}
-.ba-big{font-size:clamp(1.6rem,3vw,2rem);letter-spacing:-.03em}
-.ba-quote{font-size:1.35rem}.ba-quote span{display:block;color:var(--pg-ink-2);font-size:1.05rem}.ba-quote b{font-weight:600}
-.ba-src a{color:#A8B1D7;text-underline-offset:3px}
-.ba-src{font-size:.9rem}
-.real-photo img{border:1px solid rgba(255,255,255,.22);border-radius:22px}
-.real-photo figcaption{color:var(--pg-ink-2)}
-.andy-photo{box-shadow:0 0 0 1.4px rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.5)}
-.ticks li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23051040' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat,#A8B1D7;box-shadow:0 0 14px rgba(168,177,215,.4)}
-.ticks.no li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8h7' stroke='%23F6F4F5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/80% no-repeat,#5A6492;box-shadow:none}
-/* Calendly draws its own white calendar */
-.calendly-inline-widget{background:#fff;color-scheme:light}
-.calendly-inline-widget::before{border-color:rgba(68,109,156,.2);border-top-color:#446d9c}
-@media (forced-colors:active){h1 .hl{background:none;color:CanvasText}}
+/* Look (Andy, Dec 31): white page, navy text, one colour block at a time. Colours: Mindful Palettes no. 254 by Alex Cristache.
+   white F6F4F5, orange EAAA62, peach ECBCB2, red 922724, blue A8B1D7, navy 051040. This block goes last so it wins. */
+:root{color-scheme:light;--f-sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--pg-radius:24px}
+body{margin:0;background:none;color:var(--pg-ink-2)}body::before{content:none}
+.sheet{background:none;border:0;box-shadow:none;max-width:none;width:auto;margin:0;padding:0;border-radius:0;overflow:visible}
+h1,h2,h3{color:var(--pg-ink);letter-spacing:-.035em}h1 .hl{background:none;color:var(--win)}
+.hero,.section,body>.sheet>footer,footer{background:var(--bg);color:var(--pg-ink-2)}
+main>.section{margin:0;padding-top:clamp(4rem,8vw,6.5rem);padding-bottom:clamp(4rem,8vw,6.5rem);border:0}
+.hero{padding-bottom:clamp(4rem,8vw,6rem)}.top{--pg-ink:var(--tink)}
+footer{margin:0;padding-top:2.2rem;padding-bottom:2.2rem;border:0}footer a{color:var(--pg-ink)!important}.wordmark::before{content:none}
+.eyebrow,.step span{color:var(--acc)}.step{color:var(--pg-ink)}
+.glass,.sheet .glass,.calc-link{border:0;box-shadow:none;background:var(--soft);border-radius:24px;-webkit-backdrop-filter:none;backdrop-filter:none}.sheet .glass::before,.calc-link::before{content:none}
+.sheet .vsl.glass{padding:0;background:none}.sheet .vsl .player{border-radius:24px}.strip .glass{border-radius:18px}
+.calc-link{padding:1.2rem 1.5rem}.calc-link a{color:var(--acc)}
+.btn{background:var(--btn);color:var(--btxt);border-radius:12px}.btn:hover{background:var(--btn);filter:brightness(1.08)}
+.btn.ghost{background:var(--btn);color:var(--btxt);border:0}.btn.ghost:hover{background:var(--btn)}
+.skip{background:#922724;color:#F6F4F5}
+details,.faq details:last-child{border-color:var(--ln)}summary{color:var(--pg-ink)}
+.ba-col{border-top-color:var(--acc)}.ba-label{color:var(--acc)}.ba-col.after{border-top-color:var(--win)}.ba-col.after .ba-label{color:var(--win)}
+.ba-big{font-size:clamp(1.6rem,3vw,2rem);letter-spacing:-.03em}.ba-quote{font-size:1.35rem}.ba-quote span{display:block;color:var(--pg-ink-2);font-size:1.05rem}.ba-quote b{font-weight:600}
+.ba-src{font-size:.9rem}.ba-src a{color:var(--acc);text-underline-offset:3px}
+.real-photo img{border:0;border-radius:20px}.real-photo figcaption{color:var(--pg-ink-2)}.andy-photo{box-shadow:none}
+.ticks li::before,.ticks.no li::before{box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23F6F4F5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat,#922724}
+.ticks.no li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8h7' stroke='%23F6F4F5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/80% no-repeat,#051040}
+.calendly-inline-widget{background:#fff;color-scheme:light}.calendly-inline-widget::before{border-color:rgba(5,16,64,.2);border-top-color:#922724}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+html{background:#F6F4F5}
+.sheet .hero{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+.sheet .proof{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+.sheet .oncall{--bg:#A8B1D7;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#A8B1D7);--acc:#051040;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#BDC4E2;--ln:color-mix(in srgb,#051040 28%,#A8B1D7)}
+.sheet #about{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+.sheet .program{--bg:#ECBCB2;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#ECBCB2);--acc:#922724;--win:#922724;--btn:#922724;--btxt:#F6F4F5;--soft:#F4D3CB;--ln:color-mix(in srgb,#051040 28%,#ECBCB2)}
+.sheet .fit{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+.sheet .booking{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+.sheet .faq{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+.sheet .guarantee{--bg:#EAAA62;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#EAAA62);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#F0BF87;--ln:color-mix(in srgb,#051040 28%,#EAAA62)}
+.sheet .ready{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+footer{--bg:#051040;--pg-ink:#F6F4F5;--pg-ink-2:color-mix(in srgb,#F6F4F5 84%,#051040);--acc:#A8B1D7;--win:#ECBCB2;--btn:#ECBCB2;--btxt:#051040;--soft:#101B52;--ln:color-mix(in srgb,#F6F4F5 28%,#051040)}
+.top{--bg:#F6F4F5;--pg-ink:#051040;--pg-ink-2:color-mix(in srgb,#051040 84%,#F6F4F5);--acc:#922724;--win:#922724;--btn:#051040;--btxt:#F6F4F5;--soft:#fff;--ln:color-mix(in srgb,#051040 28%,#F6F4F5)}
+.sheet .proof{padding-top:1rem}.sheet .guarantee .glass.card{background:none;padding-left:0;padding-right:0}.sheet .fit,.sheet .faq{--soft:#fff}
 </style>
 
 </head>
