@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What one video really costs you</title>
+<link rel="canonical" href="https://andydiep.com/calculator/video/">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+/* Direction A: Frosted Depth. Colours from _shared/motion/style-packs/frosted-depth/tokens.css. */
+:root{
+  color-scheme:dark;--ground:#05070B;--ink:#F2F6FB;--ink-2:#B4C0D0;
+  --accent:#7FB2EE;--on-accent:#05070B;--link:#A9D2FF;--focus:#A9D2FF;--editor:#7FB2EE;--win:#E7A9C3;--bad:#FFB4A6;
+  --rule:rgba(169,210,255,.45);--line:rgba(220,232,248,.16);--track:rgba(220,232,248,.15);--hover:rgba(169,210,255,.08);--typing:rgba(169,210,255,.14);--typing-ink:#fff;
+  --thumb:#F2F8FF;--thumb-b:0;--thumb-s:0 0 0 5px rgba(127,178,238,.22),0 2px 8px rgba(0,0,0,.5);
+  --field:rgba(20,28,42,.7);--field-line:rgba(220,232,248,.42);--btn:#A9D2FF;--btn-ink:#05070B;--btn-r:12px;
+  --sans:"Geist",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--ground);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink-2);font-family:var(--sans);font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh}
+/* bigger type on a wide, tall screen, so it reads on camera */
+@media (min-width:1500px) and (min-height:800px){html{font-size:112.5%}}
+h1,h2,p{margin:0}
+h1{color:var(--ink);letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+.top{display:grid;gap:12px}
+.lede{font-size:1.05rem;max-width:62ch}
+.inputs,.result,.gate,.cmp,.head{display:grid;align-content:start}
+
+.field{display:grid;gap:8px;align-content:start}
+.field .lr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:500;color:var(--ink)}
+.field .val{font:inherit;font-weight:700;font-size:1.65rem;line-height:1.2;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;width:5.6em;flex:none;padding:3px 8px;margin-right:-8px;border:0;border-bottom:2px solid var(--rule);border-radius:8px 8px 0 0;background:transparent;caret-color:var(--accent)}
+.field .val:hover{background:var(--hover)}
+.field .val:focus{outline:3px solid var(--accent);outline-offset:1px;border-radius:8px;border-bottom-color:transparent;background:var(--typing);color:var(--typing-ink)}
+.field .val::selection{background:var(--accent);color:var(--on-accent)}
+.field .val[aria-invalid=true]{border-bottom-color:var(--bad)}
+.field .bad{color:var(--bad);font-size:.9rem;font-weight:600}
+.field .bad:empty{display:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;margin:0;cursor:pointer;background:linear-gradient(var(--accent),var(--accent)) 0 50%/var(--p,50%) 6px no-repeat,linear-gradient(var(--track),var(--track)) 0 50%/100% 6px no-repeat;border-radius:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--thumb);border:var(--thumb-b);box-shadow:var(--thumb-s)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:var(--thumb);border:var(--thumb-b);box-shadow:var(--thumb-s)}
+input[type=range]:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+
+.big{display:block;color:var(--ink);line-height:.95;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.per b{color:var(--ink);font-weight:700}
+.per:nth-of-type(1){font-size:1.35rem;color:var(--ink)}
+.lab{font-weight:600;color:var(--ink);font-size:1.05rem}
+.cmp h2{font-size:1rem;color:var(--ink-2);font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:baseline}
+.row span:first-child{color:var(--ink)}
+.row b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.row.ai b{color:var(--win)}
+.bar{grid-column:1/-1;grid-row:2;height:12px;border-radius:6px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--editor);transition:width .35s cubic-bezier(.4,0,.2,1)}
+.row.ai .bar i{background:var(--win)}
+.bar i.some{min-width:3px}
+.save{color:var(--ink);font-weight:600;font-size:1.25rem;line-height:1.35;text-wrap:pretty}
+
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;list-style:none;font-weight:600;color:var(--link);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-right:10px;border-radius:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-weight:700;width:1em;font-size:1.2em}
+details[open] summary::before{content:"\2212"}
+summary:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+details .more{display:grid;gap:22px 40px;margin-top:8px}
+/* a link ending in #rh-o opens the assumptions by itself; on a wide screen the page stays at the top, so the result is in view */
+.field .val,.field input{scroll-margin-top:90px}
+@media (min-width:980px){.field .val,.field input{scroll-margin-top:100vh}}
+.hint,.fine{font-size:.875rem;color:var(--ink-2)}
+.more .fine{grid-column:1/-1}
+
+.gate{gap:14px}
+.gate h2{color:var(--ink);font-size:1.5rem;font-weight:700;letter-spacing:-.025em;line-height:1.2;margin-bottom:6px}
+.gate form{display:flex;flex-wrap:wrap;gap:10px}
+.gate input[type=email]{flex:1 1 220px;font:inherit;color:var(--ink);padding:12px 18px;min-height:50px;border-radius:var(--btn-r);border:1.5px solid var(--field-line);background:var(--field)}
+.gate input[type=email]::placeholder{color:var(--ink-2);opacity:1}
+.gate input[type=email]:focus{outline:3px solid var(--focus);outline-offset:1px}
+.gate button,.cta{font:inherit;font-weight:700;cursor:pointer;border:0;background:var(--btn);color:var(--btn-ink);padding:12px 24px;border-radius:var(--btn-r);min-height:50px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.gate button:hover,.cta:hover{filter:brightness(1.08)}
+.gate button:disabled{opacity:.6}
+.gate .err{color:var(--bad)}
+.gate .err:empty{display:none}
+.mail{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
+.mail p{color:var(--ink);font-weight:500;max-width:52ch}
+.kit-guard{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(5,7,11,.6)}
+.kit-guard iframe{border:0;border-radius:16px;background:#fff;width:400px;height:500px;max-width:100%;max-height:100%}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+/* the light sits on its own fixed layer: iPhones don't hold a fixed background still */
+body{background:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(760px 620px at 72% 12%,rgba(47,95,168,.62),transparent 72%),radial-gradient(700px 560px at 98% 78%,rgba(183,107,137,.36),transparent 72%),radial-gradient(720px 520px at 8% 100%,rgba(90,140,210,.16),transparent 72%),var(--ground)}
+.wrap{max-width:1640px;margin-inline:auto;padding:clamp(20px,2vw,30px) clamp(18px,4vw,72px) 72px;display:grid;gap:clamp(24px,2.4vw,36px)}
+h1{font-weight:600;font-size:clamp(2.1rem,3.1vw,3rem)}
+.calc{display:grid;gap:36px}
+.inputs{gap:20px}
+.result{gap:22px;padding:clamp(22px,2.4vw,38px);border-radius:28px;position:relative;
+  background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 42%,rgba(20,28,42,.3));
+  -webkit-backdrop-filter:blur(26px) saturate(1.35);backdrop-filter:blur(26px) saturate(1.35);box-shadow:0 30px 80px rgba(0,0,0,.42)}
+.result::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(135deg,rgba(242,248,255,.85),rgba(169,210,255,.16) 32%,rgba(255,255,255,.07) 62%,rgba(231,169,195,.5));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.head{gap:8px}
+.big{font-weight:600;font-size:clamp(5rem,9.6vw,9.4rem);margin-left:-.04em;padding:.03em 0;background:linear-gradient(90deg,#7FB2EE,#fff 50%,#7FB2EE);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(127,178,238,.42));justify-self:start;padding-right:.08em}
+.big.long{font-size:clamp(2.6rem,5.6vw,5.4rem)}
+.cmp{gap:12px}
+.save{border-top:1px solid var(--line);padding-top:18px;color:var(--win)}
+.gate{max-width:720px}
+.mail{border-top:1px solid var(--line);padding-top:28px}
+.cta{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(220,232,248,.5)}
+@media (min-width:980px){
+  .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(40px,4vw,76px)}
+  .calc{display:contents}
+  .top,.inputs,.gate{grid-column:1}
+  .result{grid-column:2;grid-row:1/span 3;align-self:start;position:sticky;top:24px}
+  .mail{grid-column:1/-1}
+  .gate{border-top:1px solid var(--line);padding-top:24px;max-width:none}
+  details .more{grid-template-columns:1fr 1fr}
+}
+/* laptops: tighter, so the whole result fits under the browser bar */
+@media (min-width:980px) and (max-height:830px){
+  .wrap{padding-top:16px;row-gap:18px}
+  h1{font-size:2.3rem}
+  .result{top:12px;gap:14px;padding-block:20px}
+  .big:not(.long){font-size:clamp(5rem,8vw,7rem)}
+  .cmp{gap:8px}.row{row-gap:4px}.bar{height:10px}
+  .inputs{gap:14px}.field{gap:4px}details .more{row-gap:14px}
+  .save{padding-top:12px;font-size:1.15rem}
+}
+@media (max-width:360px){.big:not(.long){font-size:4.3rem}}
+@media (max-width:979px){.result{order:-1}}
+@media (forced-colors:active){.big{color:CanvasText;background:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <h1>What does one video really cost you?</h1>
+    <p class="lede">Put in what you pay per video, how many days a cut takes and how many rounds of notes you give. You pay twice: once in money, once in your own time and waiting.</p>
+  </header>
+
+  <section class="calc" aria-label="Editing cost calculator">
+    <div class="inputs">
+      <div class="field">
+        <div class="lr"><label for="fee">Sticker price: what you pay per video</label><input class="val" id="fee-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Sticker price: what you pay per video, type a number"></div>
+        <input type="range" id="fee" min="25" max="600" step="1" value="117">
+      </div>
+      <div class="field">
+        <div class="lr"><label for="days">Days a cut takes</label><input class="val" id="days-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Days a cut takes, type a number"></div>
+        <input type="range" id="days" min="1" max="14" step="0.1" value="4.7">
+      </div>
+      <div class="field">
+        <div class="lr"><label for="rounds">Rounds of notes you give</label><input class="val" id="rounds-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Rounds of notes you give, type a number"></div>
+        <input type="range" id="rounds" min="0" max="6" step="1" value="2">
+      </div>
+
+      <details>
+        <summary>Adjust assumptions</summary>
+        <div class="more">
+          <div class="field">
+            <div class="lr"><label for="rh">Your hours on each round of notes</label><input class="val" id="rh-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Your hours on each round of notes, type a number"></div>
+            <input type="range" id="rh" min="0.5" max="6" step="0.5" value="1">
+            <span class="hint">Watching the draft and writing the notes.</span>
+          </div>
+          <div class="field">
+            <div class="lr"><label for="rd">Days each round adds</label><input class="val" id="rd-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Days each round adds, type a number"></div>
+            <input type="range" id="rd" min="0.5" max="5" step="0.5" value="1.5">
+            <span class="hint">How long the editor takes to send the fixed version back.</span>
+          </div>
+          <div class="field">
+            <div class="lr"><label for="inc">What you make a month</label><input class="val" id="inc-o" type="text" inputmode="decimal" autocomplete="off" aria-label="What you make a month, type a number"></div>
+            <input type="range" id="inc" min="1000" max="50000" step="500" value="10000">
+          </div>
+          <div class="field">
+            <div class="lr"><label for="hpw">Hours you work a week</label><input class="val" id="hpw-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Hours you work a week, type a number"></div>
+            <input type="range" id="hpw" min="10" max="80" step="1" value="40">
+            <span class="hint">So your time is worth about <b id="rate-o"></b>. Yours may be higher or lower.</span>
+          </div>
+          <div class="field">
+            <div class="lr"><label for="vids">Videos a month</label><input class="val" id="vids-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Videos a month, type a number"></div>
+            <input type="range" id="vids" min="1" max="60" step="1" value="8">
+          </div>
+          <div class="field">
+            <div class="lr"><label for="plan">Claude plan a month</label><input class="val" id="plan-o" type="text" inputmode="decimal" autocomplete="off" aria-label="Claude plan a month, type a number"></div>
+            <input type="range" id="plan" min="20" max="400" step="10" value="200">
+            <span class="hint">I run all my edits on the $200 plan.</span>
+          </div>
+          <p class="fine">With Claude, this counts the same rounds of notes and the same hours of your review, and spreads the plan over your videos. True cost = the sticker price plus your hours on notes at your hourly value. It doesn't count the time to set the workflow up. An estimate from your inputs, not a guarantee.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="head">
+        <span class="lab">True cost of one video with an editor</span>
+        <span class="big" id="eCost"></span>
+        <div class="per">and <b id="eDays"></b> before it's done</div>
+        <div class="per">The sticker price is <b id="sticker"></b>. The true cost adds every hour you spend on notes, at what your time is worth.</div>
+      </div>
+
+      <div class="cmp">
+        <h2>Dollars per video</h2>
+        <div class="row"><span>Editor, true cost</span><div class="bar"><i id="b1"></i></div><b id="v1"></b></div>
+        <div class="row ai"><span>With Claude</span><div class="bar"><i id="b2"></i></div><b id="v2"></b></div>
+        <h2>Time per video</h2>
+        <div class="row"><span>Editor: wait until it's done</span><div class="bar"><i id="b3"></i></div><b id="v3"></b></div>
+        <div class="row ai"><span>With Claude: your time on notes</span><div class="bar"><i id="b4"></i></div><b id="v4"></b></div>
+        <p class="fine">These are two different things: days you wait on the editor, and your own hours on notes. Claude's editing time isn't counted.</p>
+      </div>
+
+      <p class="save" id="save"></p>
+    </div>
+  </section>
+
+  <section class="gate" id="gate" aria-label="Full breakdown">
+    <div id="gate-ask">
+      <h2>Want the full breakdown?</h2>
+      <p>Your numbers by the video, the month and the year, plus the skills from the video. I'll email them to you.</p>
+    </div>
+    <form id="gate-form" novalidate>
+      <input type="email" id="gate-email" name="email_address" placeholder="you@example.com" autocomplete="email" required aria-label="Email address">
+      <button type="submit">Email me my breakdown</button>
+    </form>
+    <p class="err" id="gate-err" role="alert"></p>
+    <div id="gate-done" hidden>
+      <h2>Check your inbox</h2>
+      <p>Your breakdown is on its way to <b id="gate-to"></b>. Click the button in that email to confirm and get the skills.</p>
+    </div>
+  </section>
+
+  <section class="mail" aria-label="Book a call">
+    <p>Want the time back too? Book a free 45-minute call, and we'll see if building this around your brand makes sense for both of us.</p>
+    <a class="cta" id="cta" href="https://calendly.com/diepdigitalmedia-4upt/45-min-ai-editing-chat" target="_blank" rel="noopener">Book my free call</a>
+  </section>
+</main>
+
+<script>
+{
+  // Kit form (landing page) "if-i-wanted-to-edit-videos-10x-faster-in-2027-id-d": its confirmation
+  // email carries the breakdown from the vc_* custom fields and links to the skills.
+  const KIT_FORM_ID = '10365709';
+  const KIT_TAG_ID = '27672031';   // tag "video:edit-videos-10x-faster-2027"
+  const LIVE = location.hostname === 'andydiep.com';
+
+  const $ = id => document.getElementById(id);
+  const ids = ['fee','days','rounds','rh','rd','inc','hpw','vids','plan'];
+  const money = n => '$' + Math.round(Math.max(0, n)).toLocaleString('en-US');
+  // inputs are shown exactly as typed; only results are rounded
+  const exact = n => n.toLocaleString('en-US', { maximumFractionDigits: 20 });
+  const exactMoney = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 20 });
+  const exactDays = n => exact(n) + (n === 1 ? ' day' : ' days');
+  const num = n => (Math.round(n * 10) / 10).toString();
+  const daysTxt = d => num(d) + (num(d) === '1' ? ' day' : ' days');
+  const hrsTxt = h => num(h) + (num(h) === '1' ? ' hour' : ' hours');
+  const vidsTxt = n => exact(n) + (n === 1 ? ' video' : ' videos') + ' a month';
+  const fill = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%');
+  const fmt = {
+    fee: exactMoney, days: exactDays, rounds: exact, rh: v => exact(v) + ' h', rd: exactDays,
+    inc: exactMoney, hpw: v => exact(v) + ' h', vids: exact, plan: exactMoney
+  };
+  // the lowest and highest number each box takes (the sliders cover a shorter, everyday range)
+  const limits = {
+    fee: [0, 100000], days: [0.1, 365], rounds: [0, 20], rh: [0, 40], rd: [0, 60],
+    inc: [0, 1000000], hpw: [1, 168], vids: [1, 500], plan: [0, 10000]
+  };
+  const val = {};                                 // the numbers the maths uses: typed ones stay as typed
+  ids.forEach(id => { val[id] = +$(id).value; });
+  const count = (path, title) => { try { window.goatcounter && goatcounter.count && goatcounter.count({ path, title, event: true }); } catch (_) {} };
+  let last = {};
+
+  function calc() {
+    const v = Object.assign({}, val);
+    ids.forEach(id => { fill($(id)); $(id).setAttribute('aria-valuetext', fmt[id](v[id])); });
+    v.rate = v.inc * 12 / (v.hpw * 52);          // a year's pay over a year of working hours
+    $('rate-o').textContent = money(v.rate) + ' an hour';
+
+    const review = v.rounds * v.rh;               // your hours on notes, both ways
+    const reviewCost = review * v.rate;
+    const eCost = v.fee + reviewCost;
+    const eDays = v.days + v.rounds * v.rd;
+    const planShare = v.plan / v.vids;
+    const aCost = planShare + reviewCost;
+    const aHours = review;                        // no editor queue: the wait is your own review
+
+    // One rule for the page and the emailed breakdown: a tie is a difference under 50 cents a month
+    // (or under a cent a video). When whole dollars would tell another story, per-video prices show cents.
+    const perVideo = eCost - aCost, saved = perVideo * v.vids;
+    const tie = Math.abs(saved) < 0.5 || Math.round(Math.abs(perVideo) * 100) === 0;
+    const same = money(eCost) === money(aCost);
+    const cents = tie ? !same : same || Math.abs(perVideo) < 0.5;
+    const each = n => cents ? '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : money(n);
+
+    $('eCost').textContent = each(eCost);
+    $('eCost').classList.toggle('long', each(eCost).length > 6);
+    $('eDays').textContent = daysTxt(eDays);
+    $('sticker').textContent = exactMoney(v.fee);
+
+    const maxC = Math.max(eCost, aCost, 1);
+    $('b1').style.width = (eCost / maxC * 100) + '%';
+    $('b2').style.width = (aCost / maxC * 100) + '%';
+    $('v1').textContent = each(eCost);
+    $('v2').textContent = each(aCost);
+
+    const eH = eDays * 24, maxH = Math.max(eH, aHours, 1);
+    $('b3').style.width = (eH / maxH * 100) + '%';
+    $('b4').style.width = (aHours / maxH * 100) + '%';
+    $('b4').classList.toggle('some', aHours > 0);  // a tiny share still shows as a sliver
+    $('v3').textContent = daysTxt(eDays);
+    $('v4').textContent = hrsTxt(aHours);
+
+    $('save').textContent = tie
+      ? 'At these numbers, both cost about the same. What you get back is the ' + daysTxt(eDays) + ' of waiting, not the money.'
+      : saved > 0
+      ? 'At ' + vidsTxt(v.vids) + ', that is ' + money(saved) + ' a month back, and you stop waiting ' + daysTxt(eDays) + ' on an editor.'
+      : 'At these numbers, your editor costs less than the plan. What you get back is the ' + daysTxt(eDays) + ' of waiting, not the money.';
+
+    // what the breakdown email gets (Kit custom fields), per video, a month and a year
+    const signed = (n, f) => { const t = f(Math.abs(n)); return (n < 0 && /[1-9]/.test(t) ? '-' : '') + t; };   // never "-$0"
+    const tri = per => signed(per, each) + ' a video, ' + signed(per * v.vids, money) + ' a month, ' + signed(per * v.vids * 12, money) + ' a year';
+    last = {
+      vc_inputs: exactMoney(v.fee) + ' a video, ' + exactDays(v.days) + ' a cut, ' + v.rounds + (v.rounds === 1 ? ' round' : ' rounds') + ' of notes at ' + exact(v.rh) + (v.rh === 1 ? ' hour' : ' hours') + ' each, ' + vidsTxt(v.vids) + ' and ' + money(v.rate) + ' an hour for your time',
+      vc_sticker: tri(v.fee), vc_notes: tri(reviewCost), vc_true_cost: tri(eCost),
+      vc_plan: tri(planShare), vc_claude_cost: tri(aCost), vc_difference: tri(tie ? 0 : perVideo),
+      vc_wait: daysTxt(eDays) + ' a video'
+    };
+  }
+
+  // "$1,234.56", "1234.56", "4.7 days" and "1 h" are numbers. Anything else, "117 25" too, is NaN, never a guess.
+  const read = text => {
+    const m = /^(-?)(?:\$\s*)?(\d+|\d{1,3}(?:,\d{3})+)?(\.\d*)?\s*(?:h|hours?|days?)?$/i.exec(text.trim().replace('\u2212', '-').replace(/^\$-/, '-$'));
+    return m ? parseFloat(m[1] + (m[2] || '').replace(/,/g, '') + (m[3] || '')) : NaN;
+  };
+
+  // The box shows the number in use. A number the page can't use stays in the box, marked, and the
+  // last good number stays in the maths until it is fixed.
+  ids.forEach(id => {
+    const el = $(id), box = $(id + '-o'), [lo, hi] = limits[id];
+    const bad = document.createElement('span');
+    bad.className = 'bad'; bad.id = id + '-e'; bad.setAttribute('role', 'alert');
+    el.before(bad); box.setAttribute('aria-describedby', bad.id);
+    const show = () => { box.value = fmt[id](val[id]); box.removeAttribute('aria-invalid'); bad.textContent = ''; };
+    const commit = () => {
+      const n = read(box.value);
+      if (!(n >= lo && n <= hi)) {
+        box.setAttribute('aria-invalid', 'true');
+        bad.textContent = 'Type a number from ' + fmt[id](lo) + ' to ' + fmt[id](hi) + '. Still using ' + fmt[id](val[id]) + '.';
+        return false;
+      }
+      val[id] = n; el.value = n;                  // the slider rests at its nearest stop
+      show(); calc();
+      return true;
+    };
+    el.addEventListener('input', () => { val[id] = +el.value; show(); calc(); });
+    // from a typed number between the slider's stops, an arrow key moves one step from that number
+    el.addEventListener('keydown', e => {
+      const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      if (!dir || val[id] === +el.value) return;
+      e.preventDefault();
+      val[id] = Math.min(hi, Math.max(lo, +(val[id] + dir * el.step).toFixed(6)));
+      el.value = val[id]; show(); calc();
+    });
+    box.addEventListener('focus', () => box.select());
+    box.addEventListener('change', commit);
+    box.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); if (commit()) box.blur(); else box.select(); }
+      if (e.key === 'Escape') { show(); box.select(); }
+    });
+    show();
+  });
+  let used = false;
+  document.querySelector('.calc').addEventListener('input', () => { if (!used) { used = true; count('calculator-video-used', 'Video calculator used'); } });
+
+  // the email box: Kit emails the breakdown (Liquid reads the vc_* custom fields) and the skills
+  const gateDone = email => {
+    count('calculator-video-breakdown', 'Video calculator breakdown');
+    $('gate-to').textContent = email;
+    $('gate-ask').hidden = true; $('gate-form').hidden = true; $('gate-done').hidden = false;
+  };
+  const gateFail = btn => { $('gate-err').textContent = 'Something went wrong. Try again in a moment.'; btn.disabled = false; };
+  // Kit sometimes holds a signup for a security check. Show Kit's own check page, the way Kit's embed does, and finish once Kit confirms.
+  const kitGuard = (url, email, btn) => {
+    const wrap = document.createElement('div'); wrap.className = 'kit-guard';
+    const frame = document.createElement('iframe'); frame.src = url; frame.title = 'Kit security check';
+    wrap.appendChild(frame); document.body.appendChild(wrap);
+    const close = () => { window.removeEventListener('message', listen); document.removeEventListener('keydown', esc); wrap.remove(); };
+    const cancel = () => { close(); btn.disabled = false; };
+    function esc(ev) { if (ev.key === 'Escape') cancel(); }
+    function listen(ev) {
+      if (ev.origin !== 'https://app.kit.com' || !ev.data) return;
+      if (ev.data.name === 'ckjs:guard:size') { frame.style.width = ev.data.width + 'px'; frame.style.height = ev.data.height + 'px'; }
+      if (ev.data.name === 'ckjs:guard:confirmed') { close(); gateDone(email); }
+    }
+    window.addEventListener('message', listen);
+    document.addEventListener('keydown', esc);
+    wrap.addEventListener('click', ev => { if (ev.target === wrap) cancel(); });
+  };
+
+  $('gate-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('gate-email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('gate-err').textContent = 'That email doesn\'t look right. Check it and try again.'; return; }
+    $('gate-err').textContent = '';
+    const btn = $('gate-form').querySelector('button'); btn.disabled = true;
+    if (KIT_FORM_ID) {
+      const body = new FormData(); body.append('email_address', email); body.append('tags[]', KIT_TAG_ID);
+      Object.keys(last).forEach(k => body.append('fields[' + k + ']', last[k]));
+      let res;
+      try {
+        const r = await fetch('https://app.kit.com/forms/' + KIT_FORM_ID + '/subscriptions', { method: 'POST', body, headers: { Accept: 'application/json' } });
+        res = await r.json();
+      } catch (_) { gateFail(btn); return; }
+      if (res && res.status === 'quarantined' && res.url) { kitGuard(res.url, email, btn); return; }
+      if (!res || res.status !== 'success') { gateFail(btn); return; }
+    }
+    gateDone(email);
+  });
+
+  // carry utm_* from the page URL to the Calendly link, like the home page
+  try {
+    const q = new URLSearchParams(location.search), u = [];
+    q.forEach((val, k) => { if (k.indexOf('utm_') === 0) u.push(k + '=' + encodeURIComponent(val)); });
+    if (u.length) document.querySelectorAll('a[href*="calendly.com"]').forEach(a => { a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + u.join('&'); });
+  } catch (_) {}
+  $('cta').addEventListener('click', () => count('calculator-video-book-click', 'Video calculator book click'));
+
+  // GoatCounter, the site's analytics, counts only on the live domain (not previews)
+  if (LIVE) {
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://deppandy.goatcounter.com/count');
+    document.body.appendChild(s);
+  }
+
+  calc();
+}
+</script>
+</body>
+</html>

@@ -1,7 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found | Andy Diep</title><meta name="robots" content="noindex">
-<style>:root{color-scheme:light}body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;background:linear-gradient(90deg,#f5fbff,#edf8ff);color:#3a4250;padding:16px;box-sizing:border-box}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"><style>:root{color-scheme:light}body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;background:linear-gradient(90deg,#f5fbff,#edf8ff);color:#3a4250;padding:16px;box-sizing:border-box}
 main{background:#fff;border:1px solid #e3e9f3;border-radius:24px;padding:2.5rem 2rem;max-width:30rem;text-align:center}h1{color:#1c2430;font-size:1.8rem;margin:0 0 .5rem}
-a{display:inline-block;margin-top:1.25rem;background:#3a4a63;color:#eef1f5;text-decoration:none;font-weight:600;padding:.85rem 1.35rem;border-radius:999px}</style></head>
+a{display:inline-block;margin-top:1.25rem;background:#3a4a63;color:#eef1f5;text-decoration:none;font-weight:600;padding:.85rem 1.35rem;border-radius:999px}/* Look: same glass as the home page. This block goes last so it wins. */
+:root{--frost:64px;--tint:.88;--canvas:#2340D0;--ink:#F4F7FE;--ink-2:rgba(244,247,254,.92);--line:rgba(244,247,254,.24);--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}@media(max-width:860px){:root{--frost:40px}}
+html{background:#2340D0}body{background:none;position:relative;isolation:isolate;font-family:var(--sans);color:rgba(244,247,254,.88);overflow:hidden}
+body::before{content:"";position:absolute;inset:0;z-index:-2;background:#2340D0 url(/assets/glass-rib.webp) center -1100px/max(100%,1100px) auto no-repeat}
+body::after{content:"";position:absolute;inset:0 0 auto;height:clamp(440px,46vw,620px);z-index:-1;pointer-events:none;background:#EEF3FE url(/assets/glass-lite.webp) top center/cover no-repeat;-webkit-mask:linear-gradient(#000 46%,transparent);mask:linear-gradient(#000 46%,transparent)}
+@media(max-width:860px){body::after{background-image:url(/assets/glass-lite-m.webp);height:470px;background-size:100% 700px}}
+body::before{background-position:center -700px}
+main{border-radius:28px;padding:3rem 2.2rem;border:0;background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.05) 38%,rgba(255,255,255,.09)),rgba(28,46,170,var(--tint,.81));box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 0 60px rgba(255,255,255,.07),0 40px 90px -30px rgba(5,12,76,.85);-webkit-backdrop-filter:blur(var(--frost)) saturate(1.25);backdrop-filter:blur(var(--frost)) saturate(1.25)}h1{color:#F4F7FE;font-weight:500;font-size:clamp(2.2rem,5vw,3rem);line-height:1;letter-spacing:-.045em;margin-bottom:1rem}a{background:#F7CFDC;color:#0C1440;border-radius:99px;font-weight:600}
+</style></head>
 <body><main><h1>This page doesn&rsquo;t exist.</h1><p>The 10x Content System and the booking calendar are on the home page.</p><a href="/">Go to andydiep.com</a></main></body></html>
