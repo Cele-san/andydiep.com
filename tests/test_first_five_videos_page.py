@@ -16,28 +16,30 @@ class FirstFiveVideosPageTests(unittest.TestCase):
         self.assertIn('href="https://andydiep.com/first-five-videos/"', self.html)
         self.assertIn('content="noindex"', self.html)
 
-    def test_has_the_five_approved_questions(self):
+    def test_has_the_prompt_with_the_five_approved_questions(self):
+        prompt = self.html.split('<pre id="prompt">')[1].split("</pre>")[0]
         for q in ("Which one do I need?", "What does it cost?", "How long does it take?",
                   "What goes wrong?", "How do I tell a good one from a bad one?"):
-            self.assertIn(f'"{q}"', self.html)
-        self.assertNotIn("ten questions", self.html.lower())
+            self.assertIn(q, prompt)
+        self.assertTrue(prompt.startswith("Help me plan up to five YouTube videos for my business."))
+        self.assertNotIn("planner", self.html.lower())
 
-    def test_copy_and_print_say_when_they_are_blocked(self):
+    def test_promises_up_to_five_videos(self):
+        intro = self.html.split("<body>")[1].split('<pre id="prompt">')[0]
+        self.assertIn("up to five videos to film", intro)
+        self.assertNotIn("have five videos", intro)
+        self.assertNotIn("10 to 15 minutes", self.html)
+        self.assertIn("If fewer than five work, give only those and name the gap.", self.html)
+        self.assertIn("If nothing is filmable, give only one thing to try", self.html)
+        self.assertIn("one thing to try first", intro)
+
+    def test_copy_says_when_it_is_blocked(self):
         self.assertIn("navigator.clipboard.writeText", self.html)
         self.assertIn('execCommand("copy")', self.html)
         self.assertIn("Couldn't copy.", self.html)
-        self.assertIn("window.print()", self.html)
-        self.assertIn("Printing is blocked in this app.", self.html)
 
-    def test_print_uses_plain_text_copies_of_the_boxes(self):
-        # Text boxes cut long notes off on paper, and Safari prints about 7% larger than Chrome.
-        self.assertIn("textarea.has{display:none}", self.html)
-        self.assertIn("@supports (font:-apple-system-body){.wrap{zoom:.92}}", self.html)
-
-    def test_notes_stay_in_the_browser(self):
-        self.assertIn("Your notes stay in this browser.", self.html)
-        self.assertIn("localStorage", self.html)
-        for sender in ("fetch(", "XMLHttpRequest", "sendBeacon", "<form"):
+    def test_page_sends_nothing(self):
+        for sender in ("fetch(", "XMLHttpRequest", "sendBeacon", "<form", "localStorage"):
             self.assertNotIn(sender, self.html)
 
     def test_tracked_like_the_rest_of_the_site(self):
